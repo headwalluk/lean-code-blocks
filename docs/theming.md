@@ -14,7 +14,7 @@ The property names won't change within a major version.
 
 ## The defaults
 
-The plugin doesn't set a background, a text colour or a font: those come from your theme. Each default token colour is mixed with your theme's own code colour, so it works on light and dark backgrounds. If your theme's code text has strong contrast with its background, the token colours meet WCAG AA too. If you set your own colours, check them against your background.
+The plugin doesn't set a background, a text colour or a font: those come from your theme. The default token colours come in a dark and a light version, and the plugin picks one from your theme's own code colour: dark text gets dark tokens, and light text gets light ones. They meet WCAG AA on the usual light and dark code backgrounds. On a mid-tone background, or if you set your own colours, check the contrast.
 
 ## Tokens
 

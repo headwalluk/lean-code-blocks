@@ -15,39 +15,46 @@
 	overflow-x: auto;
 }
 
-/* Each default mixes a hue with the inherited text colour, so it suits light and dark backgrounds. */
+/*
+ * Default token colours have a fixed hue and strength. Their lightness comes from the inherited
+ * text colour ("l"): dark text gives dark tokens, and light text gives light ones.
+ */
+.lean-code-blocks {
+	--lean-code-blocks-auto-lightness: clamp(0.48, (l - 0.6) * 1000, 0.8);
+}
+
 .lean-code-blocks-attribute {
-	color: var(--lean-code-blocks-attribute-color, color-mix(in srgb, currentColor 50%, #0e7c86));
+	color: var(--lean-code-blocks-attribute-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.1 200));
 	font-weight: var(--lean-code-blocks-attribute-weight, inherit);
 	font-style: var(--lean-code-blocks-attribute-style, inherit);
 }
 
 .lean-code-blocks-comment {
-	color: var(--lean-code-blocks-comment-color, color-mix(in srgb, currentColor 50%, #767676));
+	color: var(--lean-code-blocks-comment-color, oklch(from currentColor clamp(0.5, (l - 0.6) * 1000, 0.74) 0 0));
 	font-weight: var(--lean-code-blocks-comment-weight, inherit);
 	font-style: var(--lean-code-blocks-comment-style, italic);
 }
 
 .lean-code-blocks-generic {
-	color: var(--lean-code-blocks-generic-color, color-mix(in srgb, currentColor 50%, #8250df));
+	color: var(--lean-code-blocks-generic-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.2 300));
 	font-weight: var(--lean-code-blocks-generic-weight, inherit);
 	font-style: var(--lean-code-blocks-generic-style, inherit);
 }
 
 .lean-code-blocks-keyword {
-	color: var(--lean-code-blocks-keyword-color, color-mix(in srgb, currentColor 50%, #c0267e));
+	color: var(--lean-code-blocks-keyword-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.2 355));
 	font-weight: var(--lean-code-blocks-keyword-weight, inherit);
 	font-style: var(--lean-code-blocks-keyword-style, inherit);
 }
 
 .lean-code-blocks-literal {
-	color: var(--lean-code-blocks-literal-color, color-mix(in srgb, currentColor 50%, #b35900));
+	color: var(--lean-code-blocks-literal-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.14 50));
 	font-weight: var(--lean-code-blocks-literal-weight, inherit);
 	font-style: var(--lean-code-blocks-literal-style, inherit);
 }
 
 .lean-code-blocks-number {
-	color: var(--lean-code-blocks-number-color, color-mix(in srgb, currentColor 50%, #b35900));
+	color: var(--lean-code-blocks-number-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.14 50));
 	font-weight: var(--lean-code-blocks-number-weight, inherit);
 	font-style: var(--lean-code-blocks-number-style, inherit);
 }
@@ -59,25 +66,25 @@
 }
 
 .lean-code-blocks-property {
-	color: var(--lean-code-blocks-property-color, color-mix(in srgb, currentColor 50%, #0b6bcb));
+	color: var(--lean-code-blocks-property-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.17 255));
 	font-weight: var(--lean-code-blocks-property-weight, inherit);
 	font-style: var(--lean-code-blocks-property-style, inherit);
 }
 
 .lean-code-blocks-type {
-	color: var(--lean-code-blocks-type-color, color-mix(in srgb, currentColor 50%, #0b6bcb));
+	color: var(--lean-code-blocks-type-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.17 255));
 	font-weight: var(--lean-code-blocks-type-weight, inherit);
 	font-style: var(--lean-code-blocks-type-style, inherit);
 }
 
 .lean-code-blocks-value {
-	color: var(--lean-code-blocks-value-color, color-mix(in srgb, currentColor 50%, #1a7f37));
+	color: var(--lean-code-blocks-value-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.15 145));
 	font-weight: var(--lean-code-blocks-value-weight, inherit);
 	font-style: var(--lean-code-blocks-value-style, inherit);
 }
 
 .lean-code-blocks-variable {
-	color: var(--lean-code-blocks-variable-color, color-mix(in srgb, currentColor 50%, #b35900));
+	color: var(--lean-code-blocks-variable-color, oklch(from currentColor var(--lean-code-blocks-auto-lightness) 0.14 50));
 	font-weight: var(--lean-code-blocks-variable-weight, inherit);
 	font-style: var(--lean-code-blocks-variable-style, inherit);
 }
