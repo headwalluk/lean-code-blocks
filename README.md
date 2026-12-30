@@ -20,6 +20,7 @@ It is for people who publish code samples and want them readable without slowing
 ### Developers
 
 - [Hooks and filters](docs/developers/hooks-and-filters.md): the public extension surface
+- [Abilities API](docs/developers/abilities.md): listing Code blocks and setting their languages from an AI agent, REST or WP-CLI
 - [Bundled library](docs/developers/bundled-library.md): what is in `lib/` and how to update it
 - [Changelog](CHANGELOG.md): every release
 - [Security policy](SECURITY.md): how to report a vulnerability

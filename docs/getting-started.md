@@ -23,6 +23,10 @@ The languages are HTTP, INI, JavaScript, JSON, PHP, plain text and shell. A deve
 
 A block with no language stays plain and still gets the copy button.
 
+## Setting many languages at once
+
+An AI agent, a script or WP-CLI can list a site's Code blocks and set their languages through the [Abilities API](developers/abilities.md).
+
 ## Setting the language by hand
 
 The language is stored as a CSS class on the block, such as `language-json`. You can type it into **Advanced > Additional CSS class(es)** instead of using the dropdown. The names are `bash` (shell), `http`, `ini`, `javascript`, `json`, `php` and `text`. These also work: `sh`, `shell`, `js`, `txt`, `plain` and `plaintext`.

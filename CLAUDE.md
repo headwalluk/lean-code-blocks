@@ -23,6 +23,8 @@ Tracked in HISP Projects: project 60. Planning, decisions and test notes are the
 
 - `includes/class-code-block.php`: block output, front-end assets and the editor control's settings
 - `includes/class-syntax-highlighter.php`: loads the library on first use, and the safety check
+- `includes/class-abilities.php`: the four abilities, and who may run them
+- `includes/class-post-code-blocks.php`: finds and changes blocks in post content. It edits only the blocks it is given, by offset; never re-serialise the whole post
 - `includes/languages/`: our theme class and the languages we extend. Loaded only when code is highlighted
 - `lib/tempest-highlight/`: third-party, written by `bin/update-highlighter.sh`. Never edit by hand (`docs/developers/bundled-library.md`)
 
@@ -34,7 +36,7 @@ Tracked in HISP Projects: project 60. Planning, decisions and test notes are the
 
 ## Public contracts
 
-`docs/developers/hooks-and-filters.md` and the custom properties in `docs/theming.md`. The `language-` prefix and the language names are saved in post content, so they never change.
+`docs/developers/hooks-and-filters.md`, the abilities in `docs/developers/abilities.md` and the custom properties in `docs/theming.md`. The `language-` prefix and the language names are saved in post content, so they never change.
 
 <!-- wp-translate:begin v=1.2.0 hash=4de74aac33d7b2f1a609397c814460943c29de0b3b315f45e43fce8985e1dab9 -->
 ## Translating this plugin (wp-translate conventions)

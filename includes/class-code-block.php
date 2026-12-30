@@ -108,12 +108,13 @@ class Code_Block {
 	 */
 	public function render( mixed $block_content ): mixed {
 		$result = $block_content;
+		$parts  = is_string( $block_content ) && ! is_feed() ? $this->split_html( $block_content ) : null;
 
-		if ( is_string( $block_content ) && ! is_feed() && 1 === preg_match( self::BLOCK_PATTERN, $block_content, $parts ) ) {
-			list( , $opening_tags, $code_html, $closing_tags ) = $parts;
+		if ( ! is_null( $parts ) ) {
+			list( $opening_tags, $code_html, $closing_tags ) = $parts;
 
 			$requested_language = $this->find_language( $opening_tags );
-			$language           = LANGUAGE_ALIASES[ $requested_language ] ?? $requested_language;
+			$language           = resolve_language( $requested_language );
 
 			if ( LANGUAGE_TEXT !== $language && array_key_exists( $language, get_languages() ) ) {
 				$code_html = $this->highlight_html( $code_html, $language );
@@ -128,6 +129,18 @@ class Code_Block {
 	}
 
 	/**
+	 * Split a Code block's HTML into its opening tags, the HTML of its code, and its closing tags.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param string $block_html The block's HTML.
+	 * @return ?array{0:string,1:string,2:string} Null when it isn't the HTML of a Code block.
+	 */
+	public function split_html( string $block_html ): ?array {
+		return 1 === preg_match( self::BLOCK_PATTERN, $block_html, $matches ) ? array_slice( $matches, 1 ) : null;
+	}
+
+	/**
 	 * Find the language named in the class of the <pre> or <code> tag.
 	 *
 	 * @since 0.1.0
@@ -135,7 +148,7 @@ class Code_Block {
 	 * @param string $opening_tags The block's opening tags.
 	 * @return string Lower-case language name, or an empty string.
 	 */
-	private function find_language( string $opening_tags ): string {
+	public function find_language( string $opening_tags ): string {
 		$language = '';
 		$tags     = new \WP_HTML_Tag_Processor( $opening_tags );
 
@@ -182,12 +195,10 @@ class Code_Block {
 	 * @return string
 	 */
 	private function highlight_html( string $code_html, string $language ): string {
-		$result       = $code_html;
-		$escaped_code = preg_replace( '~<br\s*/?>~i', "\n", $code_html );
+		$result = $code_html;
+		$code   = decode_code_html( $code_html );
 
-		// Any other tag is formatting added in the editor, which highlighting would lose.
-		if ( is_string( $escaped_code ) && '' !== trim( $escaped_code ) && ! str_contains( $escaped_code, '<' ) ) {
-			$code             = str_replace( array( "\r\n", "\r" ), "\n", \WP_HTML_Decoder::decode_text_node( $escaped_code ) );
+		if ( ! is_null( $code ) && '' !== trim( $code ) ) {
 			$highlighted_html = Plugin::instance()->get_highlighter()->highlight( $code, $language );
 
 			if ( ! is_null( $highlighted_html ) ) {

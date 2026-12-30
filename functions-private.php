@@ -53,6 +53,39 @@ function get_languages(): array {
 }
 
 /**
+ * Get the main name of a language from a name or alias.
+ *
+ * @since 0.2.0
+ *
+ * @param string $language Language name or alias, in any case.
+ * @return string
+ */
+function resolve_language( string $language ): string {
+	$language = strtolower( $language );
+
+	return LANGUAGE_ALIASES[ $language ] ?? $language;
+}
+
+/**
+ * Decode the HTML inside a <code> tag to plain code, with <br> as a line break.
+ *
+ * @since 0.2.0
+ *
+ * @param string $code_html HTML inside the <code> tag.
+ * @return ?string Plain code, or null when the HTML holds formatting that plain code would lose.
+ */
+function decode_code_html( string $code_html ): ?string {
+	$code         = null;
+	$escaped_code = preg_replace( '~<br\s*/?>~i', "\n", $code_html );
+
+	if ( is_string( $escaped_code ) && ! str_contains( $escaped_code, '<' ) ) {
+		$code = str_replace( array( "\r\n", "\r" ), "\n", \WP_HTML_Decoder::decode_text_node( $escaped_code ) );
+	}
+
+	return $code;
+}
+
+/**
  * Log a failure to the PHP error log unconditionally.
  *
  * @since 0.1.0

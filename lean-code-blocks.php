@@ -3,7 +3,7 @@
  * Plugin Name: Lean Code Blocks
  * Plugin URI: https://headwall-hosting.com/plugins/lean-code-blocks/
  * Description: Syntax highlighting and click-to-copy for the WordPress Code block, with no highlighter running in the browser.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 7.2
  * Requires PHP: 8.4
  * Author: Paul Faulkner
@@ -19,7 +19,7 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || die();
 
-define( 'LEAN_CODE_BLOCKS_VERSION', '0.1.0' );
+define( 'LEAN_CODE_BLOCKS_VERSION', '0.2.0' );
 define( 'LEAN_CODE_BLOCKS_FILE', __FILE__ );
 define( 'LEAN_CODE_BLOCKS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'LEAN_CODE_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
@@ -30,6 +30,8 @@ require_once LEAN_CODE_BLOCKS_PATH . 'functions-private.php';
 
 require_once LEAN_CODE_BLOCKS_PATH . 'includes/class-syntax-highlighter.php';
 require_once LEAN_CODE_BLOCKS_PATH . 'includes/class-code-block.php';
+require_once LEAN_CODE_BLOCKS_PATH . 'includes/class-post-code-blocks.php';
+require_once LEAN_CODE_BLOCKS_PATH . 'includes/class-abilities.php';
 require_once LEAN_CODE_BLOCKS_PATH . 'includes/class-plugin.php';
 
 // GitHub auto-updates (admin, cron and WP-CLI only, so front-end requests don't load it).

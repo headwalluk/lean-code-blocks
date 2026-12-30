@@ -57,3 +57,16 @@ const LANGUAGE_ALIASES = array(
 const HANDLE_STYLE         = 'lean-code-blocks';
 const HANDLE_COPY_SCRIPT   = 'lean-code-blocks-copy';
 const HANDLE_EDITOR_SCRIPT = 'lean-code-blocks-editor';
+
+/**
+ * Abilities API. The names are public contracts; see docs/developers/abilities.md.
+ */
+const ABILITY_CATEGORY            = 'lean-code-blocks';
+const ABILITY_GET_LANGUAGES       = 'lean-code-blocks/get-languages';
+const ABILITY_LIST_CODE_BLOCKS    = 'lean-code-blocks/list-code-blocks';
+const ABILITY_SET_BLOCK_LANGUAGES = 'lean-code-blocks/set-block-languages';
+const ABILITY_HIGHLIGHT_CODE      = 'lean-code-blocks/highlight-code';
+const ABILITIES_CAPABILITY        = 'edit_posts';
+const ABILITIES_LIMIT_DEFAULT     = 20;
+const ABILITIES_LIMIT_MAX         = 100;
+const ABILITIES_CODE_MAX_LENGTH   = 100000;

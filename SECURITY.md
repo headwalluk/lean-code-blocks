@@ -23,6 +23,7 @@ most interested in:
 
 - code in a sample that ends up as live HTML or JavaScript on the page
 - a shortcode in a sample that runs instead of being shown
+- an ability that shows or changes a post its caller isn't allowed to edit
 - a sample that ties up the server or crashes the page
 - a way for the updater to install something other than a genuine release
 

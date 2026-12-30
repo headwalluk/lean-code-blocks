@@ -53,4 +53,5 @@ add_filter( 'lean_code_blocks_updater_enabled', '__return_false' );
 
 - **Language classes:** `language-{name}`, on the block's `<pre>` in post content and on its `<code>` in the output
 - **CSS custom properties:** see [theming](../theming.md)
+- **Abilities:** see [Abilities API](abilities.md)
 - **Script and style handles:** `lean-code-blocks` (style), `lean-code-blocks-copy` and `lean-code-blocks-editor` (scripts)
