@@ -53,7 +53,7 @@ No wrapper is added around the block. The `<pre>` is still the outermost element
 WordPress wraps long lines in Code blocks. To scroll instead:
 
 ```css
-.wp-block-code code {
+pre.wp-block-code code {
 	white-space: pre;
 }
 ```
