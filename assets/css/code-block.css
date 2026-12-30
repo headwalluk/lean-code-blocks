@@ -1,0 +1,155 @@
+/*
+ * Lean Code Blocks: token colours and the copy button.
+ * Custom properties are listed in docs/theming.md.
+ */
+
+/* The code scrolls, not the <pre>, so the button inside the <pre> stays put. */
+.wp-block-code.lean-code-blocks {
+	position: relative;
+	overflow: visible;
+}
+
+.wp-block-code.lean-code-blocks > code {
+	display: block;
+	margin-inline-end: var(--lean-code-blocks-button-size, 2rem);
+	overflow-x: auto;
+}
+
+/* Each default mixes a hue with the inherited text colour, so it suits light and dark backgrounds. */
+.lean-code-blocks-attribute {
+	color: var(--lean-code-blocks-attribute-color, color-mix(in srgb, currentColor 50%, #0e7c86));
+	font-weight: var(--lean-code-blocks-attribute-weight, inherit);
+	font-style: var(--lean-code-blocks-attribute-style, inherit);
+}
+
+.lean-code-blocks-comment {
+	color: var(--lean-code-blocks-comment-color, color-mix(in srgb, currentColor 50%, #767676));
+	font-weight: var(--lean-code-blocks-comment-weight, inherit);
+	font-style: var(--lean-code-blocks-comment-style, italic);
+}
+
+.lean-code-blocks-generic {
+	color: var(--lean-code-blocks-generic-color, color-mix(in srgb, currentColor 50%, #8250df));
+	font-weight: var(--lean-code-blocks-generic-weight, inherit);
+	font-style: var(--lean-code-blocks-generic-style, inherit);
+}
+
+.lean-code-blocks-keyword {
+	color: var(--lean-code-blocks-keyword-color, color-mix(in srgb, currentColor 50%, #c0267e));
+	font-weight: var(--lean-code-blocks-keyword-weight, inherit);
+	font-style: var(--lean-code-blocks-keyword-style, inherit);
+}
+
+.lean-code-blocks-literal {
+	color: var(--lean-code-blocks-literal-color, color-mix(in srgb, currentColor 50%, #b35900));
+	font-weight: var(--lean-code-blocks-literal-weight, inherit);
+	font-style: var(--lean-code-blocks-literal-style, inherit);
+}
+
+.lean-code-blocks-number {
+	color: var(--lean-code-blocks-number-color, color-mix(in srgb, currentColor 50%, #b35900));
+	font-weight: var(--lean-code-blocks-number-weight, inherit);
+	font-style: var(--lean-code-blocks-number-style, inherit);
+}
+
+.lean-code-blocks-operator {
+	color: var(--lean-code-blocks-operator-color, inherit);
+	font-weight: var(--lean-code-blocks-operator-weight, inherit);
+	font-style: var(--lean-code-blocks-operator-style, inherit);
+}
+
+.lean-code-blocks-property {
+	color: var(--lean-code-blocks-property-color, color-mix(in srgb, currentColor 50%, #0b6bcb));
+	font-weight: var(--lean-code-blocks-property-weight, inherit);
+	font-style: var(--lean-code-blocks-property-style, inherit);
+}
+
+.lean-code-blocks-type {
+	color: var(--lean-code-blocks-type-color, color-mix(in srgb, currentColor 50%, #0b6bcb));
+	font-weight: var(--lean-code-blocks-type-weight, inherit);
+	font-style: var(--lean-code-blocks-type-style, inherit);
+}
+
+.lean-code-blocks-value {
+	color: var(--lean-code-blocks-value-color, color-mix(in srgb, currentColor 50%, #1a7f37));
+	font-weight: var(--lean-code-blocks-value-weight, inherit);
+	font-style: var(--lean-code-blocks-value-style, inherit);
+}
+
+.lean-code-blocks-variable {
+	color: var(--lean-code-blocks-variable-color, color-mix(in srgb, currentColor 50%, #b35900));
+	font-weight: var(--lean-code-blocks-variable-weight, inherit);
+	font-style: var(--lean-code-blocks-variable-style, inherit);
+}
+
+/* Two classes, and the states spelt out, to win over themes that style every button. */
+.lean-code-blocks .lean-code-blocks-button,
+.lean-code-blocks .lean-code-blocks-button:hover,
+.lean-code-blocks .lean-code-blocks-button:focus,
+.lean-code-blocks .lean-code-blocks-button:active {
+	position: absolute;
+	inset-block-start: var(--lean-code-blocks-button-offset, 0.25rem);
+	inset-inline-end: var(--lean-code-blocks-button-offset, 0.25rem);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	inline-size: var(--lean-code-blocks-button-size, 2rem);
+	block-size: var(--lean-code-blocks-button-size, 2rem);
+	min-inline-size: 0;
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0.25rem;
+	background: transparent;
+	box-shadow: none;
+	color: var(--lean-code-blocks-button-color, currentColor);
+	cursor: pointer;
+	user-select: none;
+}
+
+.lean-code-blocks .lean-code-blocks-button:hover {
+	background: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.lean-code-blocks .lean-code-blocks-button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.lean-code-blocks-button svg {
+	inline-size: 55%;
+	block-size: 55%;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 2;
+	pointer-events: none;
+}
+
+.lean-code-blocks-status {
+	position: absolute;
+	z-index: 1;
+	inset-block-start: var(--lean-code-blocks-button-offset, 0.25rem);
+	inset-inline-end: calc(var(--lean-code-blocks-button-size, 2rem) + 2 * var(--lean-code-blocks-button-offset, 0.25rem));
+	padding: 0.25rem 0.5rem;
+	border-radius: 0.25rem;
+	background: var(--lean-code-blocks-status-background, #1e1e1e);
+	color: var(--lean-code-blocks-status-color, #fff);
+	font-family: system-ui, sans-serif;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	white-space: normal;
+	user-select: none;
+}
+
+/* Hidden by clipping, not display, so screen readers announce text put into it. */
+.lean-code-blocks-status:empty {
+	padding: 0;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}

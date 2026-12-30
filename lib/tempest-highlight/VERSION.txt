@@ -1,0 +1,4 @@
+tempest/highlight 2.30.0
+fca3aa7803709df398e287361fab9fc7e59dcff6
+https://github.com/tempestphp/highlight.git
+Modified by bin/update-highlighter.sh: namespace changed, unused parts and author markup removed.

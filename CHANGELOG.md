@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to Lean Code Blocks will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Server-side syntax highlighting for the WordPress Code block: HTTP, INI, JavaScript, JSON, PHP and shell, using tempest/highlight 2.30.0.
+- A language dropdown in the block's sidebar. The language is stored as a `language-…` class on the block.
+- A copy button on every Code block, on HTTPS pages.
+- CSS custom properties for the colour, weight and style of each kind of token.
+- The `lean_code_blocks_languages` filter, to offer more languages.
