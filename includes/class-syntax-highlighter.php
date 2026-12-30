@@ -114,6 +114,8 @@ class Syntax_Highlighter {
 			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-javascript-language.php';
 			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-json-language.php';
 			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-php-language.php';
+			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-php-parameters-injection.php';
+			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-php-parameters-language.php';
 			require_once LEAN_CODE_BLOCKS_PATH . 'includes/languages/class-shell-language.php';
 
 			$this->library = new Highlighter( new Languages\Token_Theme() );

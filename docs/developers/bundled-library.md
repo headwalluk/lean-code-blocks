@@ -14,7 +14,7 @@ The script fetches one pinned release, checks its commit hash, and then:
 
 - **Shell** matches commands and keywords by position, and leaves IP addresses and version numbers whole
 - **JSON** adds numbers, `true`, `false` and `null`, and accepts any property name
-- **JavaScript and PHP** add numbers. JavaScript also gets template strings
+- **JavaScript and PHP** add numbers. JavaScript also gets template strings, and PHP colours whole function parameters, not just their types
 
 A JSON body after HTTP headers is highlighted as JSON by `Syntax_Highlighter`.
 
