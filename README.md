@@ -7,6 +7,8 @@
 
 Lean Code Blocks adds syntax highlighting and a copy button to the Code block that comes with WordPress. The code is coloured on the server, so no highlighter runs in the visitor's browser, and pages without code load nothing from the plugin.
 
+![A PHP sample on a light background and a shell sample on a dark one, both highlighted, each with a copy button](docs/images/code-blocks.png)
+
 It is for people who publish code samples and want them readable without slowing the site down. There is no new block type and no settings page. Existing Code blocks keep working, and turning the plugin off leaves plain, readable code.
 
 ## Documentation

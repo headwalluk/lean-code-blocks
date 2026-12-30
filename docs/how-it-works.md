@@ -19,6 +19,10 @@ The plugin would rather show plain code than wrong code. A block is left uncolou
 
 Feeds get the original block.
 
+## Long lines
+
+Long lines scroll sideways instead of wrapping, so a command is never split across lines. They wrap when printed. You can [choose wrapping instead](theming.md#layout).
+
 ## Shortcodes
 
 A shortcode inside a Code block is shown, not run.

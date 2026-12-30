@@ -9,7 +9,7 @@ Ability names, input fields and output fields don't change within a major versio
 - Every ability needs a user who can `edit_posts`
 - Setting languages, or listing one post, also needs permission to edit that post. A site-wide list leaves out posts the user can't edit
 
-A refusal is an `ability_invalid_permissions` error.
+A refusal is an `ability_invalid_permissions` error. Listing one post that doesn't exist, or that the user can't edit, is a `lean_code_blocks_post_unavailable` error.
 
 The abilities are marked as public, so they are available over REST and to MCP servers that offer public abilities. The permissions above still apply.
 
