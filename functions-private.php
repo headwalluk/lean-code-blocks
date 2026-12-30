@@ -86,6 +86,32 @@ function decode_code_html( string $code_html ): ?string {
 }
 
 /**
+ * Get the text of the HTML inside a <code> tag, dropping any formatting, with <br> as a line break.
+ *
+ * @since 0.2.0
+ *
+ * @param string $code_html HTML inside the <code> tag.
+ * @return string
+ */
+function get_code_text( string $code_html ): string {
+	$text = '';
+	$tags = new \WP_HTML_Tag_Processor( $code_html );
+
+	while ( $tags->next_token() ) {
+		if ( '#text' === $tags->get_token_type() ) {
+			$text .= $tags->get_modifiable_text();
+		} elseif ( 'BR' === $tags->get_tag() ) {
+			$text .= "\n";
+		} else {
+			// Other tags and comments hold no text.
+			continue;
+		}
+	}
+
+	return str_replace( array( "\r\n", "\r" ), "\n", $text );
+}
+
+/**
  * Log a failure to the PHP error log unconditionally.
  *
  * @since 0.1.0

@@ -90,9 +90,16 @@ Each block has:
 **Output:** `post_id`, `is_saved`, `changed_count` and `blocks`, which lists every Code block in the post after the changes.
 
 - All the changes are saved together, as one revision. The rest of the post's content isn't touched
-- If any change isn't valid, nothing is saved, and a `lean_code_blocks_invalid_changes` error names every problem
-- `lean_code_blocks_post_locked` means someone else has the post open in the editor. Nothing is saved
 - Setting a language that a block already has saves nothing
+
+If something is wrong, nothing is saved and you get one of these errors:
+
+| Error | Meaning |
+|-------|---------|
+| `lean_code_blocks_invalid_changes` | At least one change isn't valid. The message names every problem |
+| `lean_code_blocks_content_restricted` | The post holds content, such as an iframe, that WordPress would remove when this user saves it. A dry run reports this too. Use an account that may save that content |
+| `lean_code_blocks_post_locked` | Someone else has the post open in the editor |
+| `lean_code_blocks_post_changed` | Something else changed the post at the same time. List the blocks again and retry |
 
 A page cache may need clearing afterwards, as after any change made outside the editor.
 

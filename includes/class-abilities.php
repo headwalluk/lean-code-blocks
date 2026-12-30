@@ -272,7 +272,7 @@ class Abilities {
 	public function can_edit_post( mixed $input = null ): bool {
 		$post_id = is_array( $input ) ? (int) ( $input['post_id'] ?? 0 ) : 0;
 
-		return $post_id > 0 && current_user_can( 'edit_post', $post_id );
+		return $post_id > 0 && $this->can_edit_posts() && current_user_can( 'edit_post', $post_id );
 	}
 
 	/**
@@ -316,17 +316,15 @@ class Abilities {
 		if ( $post_id > 0 && ! $this->can_edit_post( $input ) ) {
 			$result = $this->get_post_error();
 		} else {
-			$posts = array();
-			foreach ( $post_id > 0 ? array( $post_id ) : $this->find_post_ids() as $candidate_id ) {
-				$record = $this->build_post_record( $candidate_id, $is_without_language_only );
-				if ( $record['blocks'] ) {
-					$posts[] = $record;
-				}
+			$matching_ids = $this->find_matching_ids( $post_id > 0 ? array( $post_id ) : $this->find_candidate_ids(), $is_without_language_only );
+			$posts        = array();
+			foreach ( array_slice( $matching_ids, $offset, $limit ) as $matching_id ) {
+				$posts[] = $this->build_post_record( $matching_id, $is_without_language_only );
 			}
 
 			$result = array(
-				'total_posts' => count( $posts ),
-				'posts'       => array_slice( $posts, $offset, $limit ),
+				'total_posts' => count( $matching_ids ),
+				'posts'       => $posts,
 			);
 		}
 
@@ -342,22 +340,55 @@ class Abilities {
 	 * @return array|\WP_Error
 	 */
 	public function set_block_languages( mixed $input = null ): array|\WP_Error {
-		$input       = is_array( $input ) ? $input : array();
-		$post        = $this->can_edit_post( $input ) ? get_post( (int) $input['post_id'] ) : null;
-		$changes     = is_array( $input['changes'] ?? null ) ? $input['changes'] : array();
-		$is_dry_run  = (bool) filter_var( $input['dry_run'] ?? false, FILTER_VALIDATE_BOOLEAN );
+		$input      = is_array( $input ) ? $input : array();
+		$post_id    = (int) ( $input['post_id'] ?? 0 );
+		$changes    = is_array( $input['changes'] ?? null ) ? $input['changes'] : array();
+		$is_dry_run = (bool) filter_var( $input['dry_run'] ?? false, FILTER_VALIDATE_BOOLEAN );
+
+		if ( ! $this->can_edit_post( $input ) ) {
+			$result = $this->get_post_error();
+		} elseif ( $is_dry_run ) {
+			$result = $this->apply_changes( $post_id, $changes, true );
+		} elseif ( ! $this->acquire_lock( $post_id ) ) {
+			$result = $this->get_conflict_error();
+		} else {
+			try {
+				// Another request may have saved the post while this one waited.
+				clean_post_cache( $post_id );
+				$result = $this->apply_changes( $post_id, $changes, false );
+			} finally {
+				$this->release_lock( $post_id );
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Check the requested changes, then save them or describe the outcome.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param int   $post_id    Post ID.
+	 * @param array $changes    Requested changes.
+	 * @param bool  $is_dry_run Whether to save nothing.
+	 * @return array|\WP_Error
+	 */
+	private function apply_changes( int $post_id, array $changes, bool $is_dry_run ): array|\WP_Error {
+		$post        = get_post( $post_id );
 		$code_blocks = Plugin::instance()->get_post_code_blocks();
 
 		if ( ! $post instanceof \WP_Post ) {
 			return $this->get_post_error();
 		}
 
-		$old_records = $code_blocks->get_records( $post->post_content );
-		$languages   = array();
-		$problems    = array();
+		$old_records     = $code_blocks->get_records( $post->post_content );
+		$damaged_indexes = $code_blocks->find_damaged_blocks( $post->post_content );
+		$languages       = array();
+		$problems        = array();
 
 		foreach ( $changes as $change ) {
-			$problem = $this->find_change_problem( $change, $old_records, $languages );
+			$problem = $this->find_change_problem( $change, $old_records, $damaged_indexes, $languages );
 			if ( '' === $problem ) {
 				$languages[ (int) $change['index'] ] = resolve_language( $change['language'] );
 			} else {
@@ -372,38 +403,26 @@ class Abilities {
 			ARRAY_FILTER_USE_BOTH
 		);
 
-		$editing_user_id = $this->get_editing_user_id( $post->ID );
-		$is_saved        = false;
+		$new_content = $code_blocks->set_languages( $post->post_content, $languages );
+		$is_saved    = false;
 
 		if ( $problems ) {
 			$result = new \WP_Error( 'lean_code_blocks_invalid_changes', implode( ' ', $problems ), array( 'status' => 400 ) );
-		} elseif ( $editing_user_id > 0 && ! $is_dry_run ) {
+		} elseif ( ! $is_dry_run && $this->get_editing_user_id( $post_id ) > 0 ) {
 			$result = new \WP_Error( 'lean_code_blocks_post_locked', __( 'Someone else has this post open in the editor, so nothing was saved.', 'lean-code-blocks' ), array( 'status' => 409 ) );
+		} elseif ( $languages && $this->would_lose_content( $post, $new_content ) ) {
+			$result = new \WP_Error( 'lean_code_blocks_content_restricted', __( 'This post holds content that WordPress would remove or change if you saved it, so nothing was saved. Ask an administrator to make the change.', 'lean-code-blocks' ), array( 'status' => 403 ) );
 		} else {
-			$new_content = $code_blocks->set_languages( $post->post_content, $languages );
-			$result      = null;
+			$result = null;
 
 			if ( $languages && ! $is_dry_run ) {
-				$saved_id = wp_update_post(
-					wp_slash(
-						array(
-							'ID'           => $post->ID,
-							'post_content' => $new_content,
-						)
-					),
-					true
-				);
-
-				if ( is_wp_error( $saved_id ) ) {
-					$result = $saved_id;
-				} else {
-					$is_saved    = true;
-					$new_content = (string) get_post_field( 'post_content', $post->ID, 'raw' );
-				}
+				$result      = $this->save_content( $post, $new_content );
+				$is_saved    = is_null( $result );
+				$new_content = $is_saved ? (string) get_post_field( 'post_content', $post_id, 'raw' ) : $new_content;
 			}
 
 			$result ??= array(
-				'post_id'       => $post->ID,
+				'post_id'       => $post_id,
 				'is_saved'      => $is_saved,
 				'changed_count' => count( $languages ),
 				'blocks'        => $code_blocks->get_records( $new_content ),
@@ -411,6 +430,111 @@ class Abilities {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Save new content, unless the post has changed since it was read.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param \WP_Post $post        The post as it was read.
+	 * @param string   $new_content New post content.
+	 * @return ?\WP_Error Null when it was saved.
+	 */
+	private function save_content( \WP_Post $post, string $new_content ): ?\WP_Error {
+		// The editor and other plugins don't use our lock, so check the database just before writing.
+		clean_post_cache( $post->ID );
+		$current_post = get_post( $post->ID );
+
+		if ( ! $current_post instanceof \WP_Post || get_object_vars( $current_post ) !== get_object_vars( $post ) ) {
+			$result = $this->get_conflict_error();
+		} else {
+			$saved_id = wp_update_post(
+				wp_slash(
+					array(
+						'ID'           => $post->ID,
+						'post_content' => $new_content,
+					)
+				),
+				true
+			);
+			$result   = is_wp_error( $saved_id ) ? $saved_id : null;
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Check whether WordPress's own filters would alter the post when this user saves it.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param \WP_Post $post        The post.
+	 * @param string   $new_content New post content.
+	 * @return bool
+	 */
+	private function would_lose_content( \WP_Post $post, string $new_content ): bool {
+		// wp_update_post() saves, and so filters, every one of these.
+		$fields = array(
+			'post_content'          => $new_content,
+			'post_content_filtered' => $post->post_content_filtered,
+			'post_excerpt'          => $post->post_excerpt,
+			'post_title'            => $post->post_title,
+		);
+
+		$would_lose_content = false;
+		foreach ( $fields as $field => $value ) {
+			$saved_value = wp_unslash( sanitize_post_field( $field, wp_slash( $value ), $post->ID, 'db' ) );
+
+			// Writing ">" as "&gt;" loses nothing.
+			if ( wp_specialchars_decode( $saved_value ) !== wp_specialchars_decode( $value ) ) {
+				$would_lose_content = true;
+				break;
+			}
+		}
+
+		return $would_lose_content;
+	}
+
+	/**
+	 * Get the name of the database lock for a post. Lock names are shared by the whole database server.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
+	private function get_lock_name( int $post_id ): string {
+		global $wpdb;
+
+		return ABILITIES_LOCK_PREFIX . md5( DB_NAME . '|' . $wpdb->posts . '|' . $post_id );
+	}
+
+	/**
+	 * Wait for the lock on a post. The database drops it if the request dies.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool False when another request still holds it.
+	 */
+	private function acquire_lock( int $post_id ): bool {
+		global $wpdb;
+
+		return '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', $this->get_lock_name( $post_id ), ABILITIES_LOCK_WAIT_SECONDS ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no API for database locks.
+	}
+
+	/**
+	 * Release the lock on a post.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param int $post_id Post ID.
+	 */
+	private function release_lock( int $post_id ): void {
+		global $wpdb;
+
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $this->get_lock_name( $post_id ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- WordPress has no API for database locks.
 	}
 
 	/**
@@ -434,7 +558,7 @@ class Abilities {
 		return array(
 			'language'       => $language,
 			'is_highlighted' => ! is_null( $highlighted ),
-			'html'           => $highlighted ?? esc_html( $code ),
+			'html'           => $highlighted ?? htmlspecialchars( $code, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ),
 		);
 	}
 
@@ -443,12 +567,13 @@ class Abilities {
 	 *
 	 * @since 0.2.0
 	 *
-	 * @param mixed             $change    The change.
-	 * @param array             $records   The post's current block records.
-	 * @param array<int,string> $languages Changes accepted so far, keyed by block index.
+	 * @param mixed             $change          The change.
+	 * @param array             $records         The post's current block records.
+	 * @param array<int,int>    $damaged_indexes Blocks that can't be changed safely.
+	 * @param array<int,string> $languages       Changes accepted so far, keyed by block index.
 	 * @return string The problem, or an empty string.
 	 */
-	private function find_change_problem( mixed $change, array $records, array $languages ): string {
+	private function find_change_problem( mixed $change, array $records, array $damaged_indexes, array $languages ): string {
 		$index    = is_array( $change ) ? (int) ( $change['index'] ?? -1 ) : -1;
 		$language = is_array( $change ) ? resolve_language( (string) ( $change['language'] ?? '' ) ) : '';
 
@@ -461,6 +586,9 @@ class Abilities {
 		} elseif ( ( $change['code_hash'] ?? '' ) !== $records[ $index ]['code_hash'] ) {
 			/* translators: %d: block index */
 			$problem = sprintf( __( 'Block %d does not match its code_hash. List the blocks again.', 'lean-code-blocks' ), $index );
+		} elseif ( in_array( $index, $damaged_indexes, true ) ) {
+			/* translators: %d: block index */
+			$problem = sprintf( __( 'Block %d has damaged settings. Open the post in the editor and repair the block first.', 'lean-code-blocks' ), $index );
 		} elseif ( '' !== $language && ! array_key_exists( $language, get_languages() ) ) {
 			/* translators: 1: block index, 2: language name, 3: list of language names */
 			$problem = sprintf( __( 'Block %1$d: "%2$s" is not a language this site offers. Use one of: %3$s.', 'lean-code-blocks' ), $index, $language, implode( ', ', array_keys( get_languages() ) ) );
@@ -472,13 +600,13 @@ class Abilities {
 	}
 
 	/**
-	 * Find the posts that hold a Code block and that the user can edit.
+	 * Find the posts whose content mentions a Code block.
 	 *
 	 * @since 0.2.0
 	 *
 	 * @return array<int,int>
 	 */
-	private function find_post_ids(): array {
+	private function find_candidate_ids(): array {
 		global $wpdb;
 
 		$post_types   = array_values( array_intersect( get_post_types( array( 'show_ui' => true ) ), get_post_types_by_support( 'editor' ) ) );
@@ -496,7 +624,37 @@ class Abilities {
 			// phpcs:enable
 		}
 
-		return array_values( array_filter( array_map( 'intval', $post_ids ), fn( int $post_id ): bool => current_user_can( 'edit_post', $post_id ) ) );
+		return array_map( 'intval', $post_ids );
+	}
+
+	/**
+	 * Keep the posts that hold a wanted Code block and that the user can edit.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param array<int,int> $post_ids                 Post IDs.
+	 * @param bool           $is_without_language_only Look only for blocks that have no language.
+	 * @return array<int,int>
+	 */
+	private function find_matching_ids( array $post_ids, bool $is_without_language_only ): array {
+		$code_blocks  = Plugin::instance()->get_post_code_blocks();
+		$matching_ids = array();
+
+		// Every post is read, so don't keep them all in memory.
+		$was_suspended = wp_suspend_cache_addition();
+		wp_suspend_cache_addition( true );
+
+		try {
+			foreach ( $post_ids as $post_id ) {
+				if ( current_user_can( 'edit_post', $post_id ) && $code_blocks->has_blocks( (string) get_post_field( 'post_content', $post_id, 'raw' ), $is_without_language_only ) ) {
+					$matching_ids[] = $post_id;
+				}
+			}
+		} finally {
+			wp_suspend_cache_addition( $was_suspended );
+		}
+
+		return $matching_ids;
 	}
 
 	/**
@@ -551,6 +709,17 @@ class Abilities {
 	 */
 	private function get_post_error(): \WP_Error {
 		return new \WP_Error( 'lean_code_blocks_post_unavailable', __( 'There is no such post, or you are not allowed to edit it.', 'lean-code-blocks' ), array( 'status' => 404 ) );
+	}
+
+	/**
+	 * Build the error for a post that is being changed by something else.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @return \WP_Error
+	 */
+	private function get_conflict_error(): \WP_Error {
+		return new \WP_Error( 'lean_code_blocks_post_changed', __( 'Something else was changing this post at the same time, so nothing was saved. List the blocks again and retry.', 'lean-code-blocks' ), array( 'status' => 409 ) );
 	}
 
 	/**

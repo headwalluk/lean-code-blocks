@@ -43,6 +43,52 @@ class Post_Code_Blocks {
 	}
 
 	/**
+	 * Check whether a post holds a Code block, without the cost of building records.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param string $post_content             Post content.
+	 * @param bool   $is_without_language_only Count only blocks that have no language.
+	 * @return bool
+	 */
+	public function has_blocks( string $post_content, bool $is_without_language_only ): bool {
+		$has_blocks = false;
+
+		foreach ( $this->find_blocks( $post_content ) as $block ) {
+			if ( ! $is_without_language_only || '' === $this->get_language( Plugin::instance()->get_code_block()->split_html( $block['html'][0] ) ) ) {
+				$has_blocks = true;
+				break;
+			}
+		}
+
+		return $has_blocks;
+	}
+
+	/**
+	 * Find the blocks whose saved attributes can't be read, so can't be changed safely.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param string $post_content Post content.
+	 * @return array<int,int> Block indexes.
+	 */
+	public function find_damaged_blocks( string $post_content ): array {
+		$damaged_indexes = array();
+
+		foreach ( $this->find_blocks( $post_content ) as $index => $block ) {
+			$attributes_json = trim( $block['attributes'][0] ?? '' );
+			$attributes      = json_decode( $attributes_json );
+			$is_readable     = $attributes instanceof \stdClass && is_string( $attributes->className ?? '' ); // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- Core's attribute name.
+
+			if ( '' !== $attributes_json && ! $is_readable ) {
+				$damaged_indexes[] = $index;
+			}
+		}
+
+		return $damaged_indexes;
+	}
+
+	/**
 	 * Set the language of some blocks. Other content is returned byte for byte.
 	 *
 	 * @since 0.2.0
@@ -93,16 +139,28 @@ class Post_Code_Blocks {
 		$parts      = $code_block->split_html( $block_html );
 		$code_html  = $parts[1] ?? $block_html;
 		$code       = is_null( $parts ) ? null : decode_code_html( $code_html );
-		$language   = is_null( $parts ) ? '' : resolve_language( $code_block->find_language( $parts[0] ) );
+		$language   = $this->get_language( $parts );
 
 		return array(
 			'index'          => $index,
 			'language'       => $language,
 			'is_highlighted' => ! is_null( $code ) && $this->is_highlighted( $code, $language ),
 			'has_formatting' => is_null( $code ),
-			'code'           => $code ?? \WP_HTML_Decoder::decode_text_node( wp_strip_all_tags( $code_html ) ),
+			'code'           => $code ?? get_code_text( $code_html ),
 			'code_hash'      => substr( md5( $code_html ), 0, 12 ),
 		);
+	}
+
+	/**
+	 * Get the language of a block that has been split.
+	 *
+	 * @since 0.2.0
+	 *
+	 * @param ?array $parts Result of Code_Block::split_html().
+	 * @return string Language name, or an empty string.
+	 */
+	private function get_language( ?array $parts ): string {
+		return is_null( $parts ) ? '' : resolve_language( Plugin::instance()->get_code_block()->find_language( $parts[0] ) );
 	}
 
 	/**

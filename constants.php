@@ -70,3 +70,5 @@ const ABILITIES_CAPABILITY        = 'edit_posts';
 const ABILITIES_LIMIT_DEFAULT     = 20;
 const ABILITIES_LIMIT_MAX         = 100;
 const ABILITIES_CODE_MAX_LENGTH   = 100000;
+const ABILITIES_LOCK_PREFIX       = 'lean_code_blocks_';
+const ABILITIES_LOCK_WAIT_SECONDS = 5;
