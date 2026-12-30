@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- An icon on the Updates screen, and a banner in the "View details" panel. The installed version supplies them, so the icon first appears with the update after this one.
+
 ## [1.0.0] — 2026-12-30
 
 The first release.
