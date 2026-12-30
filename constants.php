@@ -3,7 +3,7 @@
  * Plugin constants
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;

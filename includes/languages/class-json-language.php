@@ -3,7 +3,7 @@
  * JSON Language Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * JSON, with numbers, literals and any property name.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 final class JSON_Language extends JsonLanguage {
 

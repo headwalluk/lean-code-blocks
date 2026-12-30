@@ -3,7 +3,7 @@
  * Code Block Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Highlights the core Code block and loads the assets it needs.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 class Code_Block {
 
@@ -26,7 +26,7 @@ class Code_Block {
 	/**
 	 * Register the front-end style and script.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 */
 	public function register_assets(): void {
 		wp_register_style( HANDLE_STYLE, LEAN_CODE_BLOCKS_URL . 'assets/css/code-block.css', array(), LEAN_CODE_BLOCKS_VERSION );
@@ -49,7 +49,7 @@ class Code_Block {
 			'leanCodeBlocksCopy',
 			array(
 				'copy'   => __( 'Copy code', 'lean-code-blocks' ),
-				'copied' => __( 'Copied', 'lean-code-blocks' ),
+				'copied' => _x( 'Copied', 'message: the code has been copied to the clipboard', 'lean-code-blocks' ),
 				'failed' => __( 'Copying failed. Select the code and copy it instead.', 'lean-code-blocks' ),
 			)
 		);
@@ -58,7 +58,7 @@ class Code_Block {
 	/**
 	 * Load the language control in the block editor.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 */
 	public function enqueue_editor_assets(): void {
 		wp_enqueue_script(
@@ -86,7 +86,7 @@ class Code_Block {
 				'languages'   => $languages,
 				'aliases'     => LANGUAGE_ALIASES,
 				'panelTitle'  => __( 'Syntax highlighting', 'lean-code-blocks' ),
-				'label'       => __( 'Language', 'lean-code-blocks' ),
+				'label'       => _x( 'Language', 'programming language of a code sample', 'lean-code-blocks' ),
 				'notSet'      => __( 'Not set', 'lean-code-blocks' ),
 			)
 		);
@@ -95,7 +95,7 @@ class Code_Block {
 	/**
 	 * Highlight a rendered Code block and add the hooks for its style and copy button.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed $block_content The block's HTML.
 	 * @return mixed
@@ -131,7 +131,7 @@ class Code_Block {
 	/**
 	 * Split a Code block's HTML into its opening tags, the HTML of its code, and its closing tags.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $block_html The block's HTML.
 	 * @return ?array{0:string,1:string,2:string} Null when it isn't the HTML of a Code block.
@@ -143,7 +143,7 @@ class Code_Block {
 	/**
 	 * Find the language named in the class of the <pre> or <code> tag.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $opening_tags The block's opening tags.
 	 * @return string Lower-case language name, or an empty string.
@@ -165,7 +165,7 @@ class Code_Block {
 	/**
 	 * Add the plugin's class to the <pre> and the language class to the <code>.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $opening_tags The block's opening tags.
 	 * @param string $language     Language name, or an empty string.
@@ -188,7 +188,7 @@ class Code_Block {
 	/**
 	 * Highlight the HTML inside a <code> tag, returning it unchanged when that isn't safe.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $code_html HTML inside the <code> tag.
 	 * @param string $language  Language name.

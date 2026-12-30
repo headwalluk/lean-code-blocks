@@ -5,7 +5,7 @@
  * Printed by Github_Updater in the "View details" panel, which allows only basic HTML.
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;

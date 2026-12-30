@@ -3,7 +3,7 @@
  * Main Plugin Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -14,14 +14,14 @@ defined( 'ABSPATH' ) || die();
 /**
  * Main Plugin Class.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 class Plugin {
 
 	/**
 	 * Single instance of the class.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @var ?Plugin
 	 */
 	private static ?Plugin $instance = null;
@@ -29,7 +29,7 @@ class Plugin {
 	/**
 	 * Code block handling; created on first use by get_code_block().
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @var ?Code_Block
 	 */
 	private ?Code_Block $code_block = null;
@@ -37,7 +37,7 @@ class Plugin {
 	/**
 	 * Highlighter; created on first use by get_highlighter().
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @var ?Syntax_Highlighter
 	 */
 	private ?Syntax_Highlighter $highlighter = null;
@@ -45,7 +45,7 @@ class Plugin {
 	/**
 	 * Code blocks in post content; created on first use by get_post_code_blocks().
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 * @var ?Post_Code_Blocks
 	 */
 	private ?Post_Code_Blocks $post_code_blocks = null;
@@ -53,7 +53,7 @@ class Plugin {
 	/**
 	 * Abilities; created on first use by get_abilities().
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 * @var ?Abilities
 	 */
 	private ?Abilities $abilities = null;
@@ -61,7 +61,7 @@ class Plugin {
 	/**
 	 * Get single instance of the class.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @return Plugin
 	 */
 	public static function instance(): Plugin {
@@ -75,7 +75,7 @@ class Plugin {
 	/**
 	 * Get the Code block handler, creating it on first use.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @return Code_Block
 	 */
 	public function get_code_block(): Code_Block {
@@ -89,7 +89,7 @@ class Plugin {
 	/**
 	 * Get the highlighter, creating it on first use.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @return Syntax_Highlighter
 	 */
 	public function get_highlighter(): Syntax_Highlighter {
@@ -103,7 +103,7 @@ class Plugin {
 	/**
 	 * Get the reader and editor of Code blocks in post content, creating it on first use.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 * @return Post_Code_Blocks
 	 */
 	public function get_post_code_blocks(): Post_Code_Blocks {
@@ -117,7 +117,7 @@ class Plugin {
 	/**
 	 * Get the abilities, creating them on first use.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 * @return Abilities
 	 */
 	public function get_abilities(): Abilities {
@@ -131,7 +131,7 @@ class Plugin {
 	/**
 	 * Initialise hooks.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 */
 	public function run(): void {
 		$code_block = $this->get_code_block();
@@ -154,7 +154,7 @@ class Plugin {
 	/**
 	 * Load translations bundled in the plugin's languages/ directory.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 */
 	public function load_textdomain(): void {
 		load_plugin_textdomain( 'lean-code-blocks', false, dirname( LEAN_CODE_BLOCKS_BASENAME ) . '/languages' );

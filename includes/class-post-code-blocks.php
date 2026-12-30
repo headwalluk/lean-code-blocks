@@ -3,7 +3,7 @@
  * Post Code Blocks Class
  *
  * @package Lean_Code_Blocks
- * @since 0.2.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Reads and changes the Code blocks in a post's content, leaving every other byte as it was.
  *
- * @since 0.2.0
+ * @since 1.0.0
  */
 class Post_Code_Blocks {
 
@@ -27,7 +27,7 @@ class Post_Code_Blocks {
 	/**
 	 * Get a record of each Code block, in document order, nested blocks included.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $post_content Post content.
 	 * @return array<int,array<string,mixed>>
@@ -45,7 +45,7 @@ class Post_Code_Blocks {
 	/**
 	 * Check whether a post holds a Code block, without the cost of building records.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $post_content             Post content.
 	 * @param bool   $is_without_language_only Count only blocks that have no language.
@@ -67,7 +67,7 @@ class Post_Code_Blocks {
 	/**
 	 * Find the blocks whose saved attributes can't be read, so can't be changed safely.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $post_content Post content.
 	 * @return array<int,int> Block indexes.
@@ -91,7 +91,7 @@ class Post_Code_Blocks {
 	/**
 	 * Set the language of some blocks. Other content is returned byte for byte.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string            $post_content Post content.
 	 * @param array<int,string> $languages    Language names, or empty strings to clear, keyed by block index.
@@ -114,7 +114,7 @@ class Post_Code_Blocks {
 	/**
 	 * Find the saved blocks, with their offsets.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $post_content Post content.
 	 * @return array
@@ -128,7 +128,7 @@ class Post_Code_Blocks {
 	/**
 	 * Describe one block.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int    $index      Position among the post's Code blocks, from 0.
 	 * @param string $block_html The block's saved HTML.
@@ -154,7 +154,7 @@ class Post_Code_Blocks {
 	/**
 	 * Get the language of a block that has been split.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param ?array $parts Result of Code_Block::split_html().
 	 * @return string Language name, or an empty string.
@@ -166,7 +166,7 @@ class Post_Code_Blocks {
 	/**
 	 * Check whether visitors see the code highlighted.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $code     Plain code.
 	 * @param string $language Language name.
@@ -181,7 +181,7 @@ class Post_Code_Blocks {
 	/**
 	 * Build a saved block with a new language class, as the editor would save it.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $attributes_json The block's saved attributes, or an empty string.
 	 * @param string $block_html      The block's saved HTML.
@@ -213,7 +213,7 @@ class Post_Code_Blocks {
 	/**
 	 * Replace the language class in the block's HTML.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $block_html The block's saved HTML.
 	 * @param string $language   Language name, or an empty string to clear it.
@@ -245,7 +245,7 @@ class Post_Code_Blocks {
 	/**
 	 * Check that a class isn't a language class.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param string $class_name Class name.
 	 * @return bool

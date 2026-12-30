@@ -3,7 +3,7 @@
  * Token Theme Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Wraps each token in a span carrying the plugin's own class.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 final readonly class Token_Theme implements WebTheme {
 

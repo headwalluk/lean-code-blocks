@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] — 2026-12-30
+
+The first release.
+
 ### Added
 
 - Server-side syntax highlighting for the WordPress Code block: HTTP, INI, JavaScript, JSON, PHP and shell, using tempest/highlight 2.30.0.
@@ -15,3 +19,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - CSS custom properties for the colour, weight and style of each kind of token.
 - Four abilities for AI agents, REST and WP-CLI: get the languages, list Code blocks, set their languages and preview highlighted code.
 - The `lean_code_blocks_languages` filter, to offer more languages.
+- Translations: Dutch, French, German, Greek, Italian, Polish, Spanish and British English.

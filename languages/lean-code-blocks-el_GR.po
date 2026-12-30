@@ -1,0 +1,275 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: el_GR\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-30T13:32:22+00:00\n"
+"POT-Creation-Date: 2026-12-30T13:31:11+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: Lean Code Blocks 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lean-code-blocks\n"
+"X-Domain: lean-code-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: lean-code-blocks.php:3
+msgid "Lean Code Blocks"
+msgstr "Lean Code Blocks"
+
+#. Plugin URI of the plugin
+#: lean-code-blocks.php:4
+msgid "https://headwall-hosting.com/plugins/lean-code-blocks/"
+msgstr "https://headwall-hosting.com/plugins/lean-code-blocks/"
+
+#. Description of the plugin
+#: lean-code-blocks.php:5
+msgid "Syntax highlighting and click-to-copy for the WordPress Code block, with no highlighter running in the browser."
+msgstr "Επισήμανση σύνταξης και δυνατότητα αντιγραφής με ένα κλικ για το μπλοκ κώδικα του WordPress, χωρίς να εκτελείται πρόγραμμα επισήμανσης στον περιηγητή."
+
+#. Author of the plugin
+#: lean-code-blocks.php:9
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: lean-code-blocks.php:10
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: functions-private.php:28
+msgid "Plain text"
+msgstr "Απλό κείμενο"
+
+#: functions-private.php:29
+msgctxt "programming language"
+msgid "Shell"
+msgstr "Shell"
+
+#: includes/class-abilities.php:31
+msgid "Lists Code blocks, sets their languages and previews syntax highlighting."
+msgstr "Παρουσιάζει τμήματα κώδικα, ορίζει τη γλώσσα τους και παρέχει προεπισκόπηση της επισήμανσης σύνταξης."
+
+#: includes/class-abilities.php:47
+msgid "Get the code languages"
+msgstr "Λήψη των γλωσσών κώδικα"
+
+#: includes/class-abilities.php:48
+msgid "Returns the languages this site can highlight in Code blocks, and other names accepted for them. To write a new Code block with a language, add the class prefix and the language name to the block as a CSS class, such as language-json."
+msgstr "Επιστρέφει τις γλώσσες που μπορεί να επισημάνει αυτός ο ιστότοπος στα μπλοκ κώδικα, καθώς και άλλες ονομασίες που γίνονται αποδεκτές για αυτές. Για να δημιουργήσετε ένα νέο μπλοκ κώδικα με μια συγκεκριμένη γλώσσα, προσθέστε το πρόθεμα της κλάσης και το όνομα της γλώσσας στο μπλοκ ως κλάση CSS, όπως για παράδειγμα language-json."
+
+#: includes/class-abilities.php:79
+msgid "List Code blocks"
+msgstr "Λίστα τμημάτων κώδικα"
+
+#: includes/class-abilities.php:80
+msgid "Lists the Code blocks in one post, or in every post the user can edit, with each block's language, its code and whether it is highlighted. Use it to find blocks with no language before setting one."
+msgstr "Εμφανίζει τα τμήματα κώδικα σε μία ανάρτηση ή σε κάθε ανάρτηση που μπορεί να επεξεργαστεί ο χρήστης, αναφέροντας τη γλώσσα κάθε τμήματος, τον κώδικα του και αν είναι επισημασμένο. Χρησιμοποιήστε το για να εντοπίσετε τμήματα χωρίς γλώσσα πριν ορίσετε μία."
+
+#: includes/class-abilities.php:88
+msgid "Only this post or page. Leave it out to list the whole site."
+msgstr "Μόνο αυτή η ανάρτηση ή αυτή η σελίδα. Αφήστε το κενό για να συμπεριλάβετε ολόκληρο τον ιστότοπο."
+
+#: includes/class-abilities.php:93
+msgid "Only blocks that have no language."
+msgstr "Μόνο μπλοκ που δεν έχουν γλώσσα."
+
+#: includes/class-abilities.php:100
+msgid "The most posts to return."
+msgstr "Οι περισσότερες αναρτήσεις που πρέπει να επιστραφούν."
+
+#: includes/class-abilities.php:106
+msgid "How many posts to skip."
+msgstr "Πόσες αναρτήσεις να παραλείψω."
+
+#: includes/class-abilities.php:117
+msgid "How many posts matched, before limit and offset."
+msgstr "Πόσες αναρτήσεις αντιστοιχούσαν, πριν από το όριο και τη μετατόπιση."
+
+#: includes/class-abilities.php:147
+msgid "Set the languages of Code blocks"
+msgstr "Ρύθμιση των γλωσσών των μπλοκ κώδικα"
+
+#: includes/class-abilities.php:148
+msgid "Sets or clears the language of one or more Code blocks in a post, and saves the post. Nothing else in the post changes. List the post's Code blocks first: each change needs the block's index and code_hash from that list. If any change is not valid, nothing is saved and every problem is reported."
+msgstr "Ορίζει ή καταργεί τη γλώσσα ενός ή περισσότερων μπλοκ κώδικα σε μια ανάρτηση και αποθηκεύει την ανάρτηση. Τίποτα άλλο στην ανάρτηση δεν αλλάζει. Καταγράψτε πρώτα τα μπλοκ κώδικα της ανάρτησης: κάθε αλλαγή απαιτεί τον δείκτη και το code_hash του μπλοκ από αυτή τη λίστα. Εάν κάποια αλλαγή δεν είναι έγκυρη, δεν αποθηκεύεται τίποτα και αναφέρονται όλα τα προβλήματα."
+
+#: includes/class-abilities.php:166
+msgid "The block's index in the list."
+msgstr "Ο δείκτης του μπλοκ στη λίστα."
+
+#: includes/class-abilities.php:170
+msgid "The block's code_hash in the list. It shows that the block has not changed since."
+msgstr "Το code_hash του μπλοκ στη λίστα. Δείχνει ότι το μπλοκ δεν έχει αλλάξει από τότε."
+
+#: includes/class-abilities.php:174
+msgid "A language name or alias, or an empty string to clear the language."
+msgstr "Το όνομα μιας γλώσσας ή ένα ψευδώνυμο, ή μια κενή συμβολοσειρά για την εκκαθάριση της γλώσσας."
+
+#: includes/class-abilities.php:184
+msgid "Check the changes and return the result without saving."
+msgstr "Ελέγξτε τις αλλαγές και επιστρέψτε το αποτέλεσμα χωρίς να αποθηκεύσετε."
+
+#: includes/class-abilities.php:196
+msgid "False for a dry run, or when every block already had its language."
+msgstr "Ψευδές σε περίπτωση δοκιμαστικής εκτέλεσης ή όταν κάθε μπλοκ είχε ήδη τη δική του γλώσσα."
+
+#: includes/class-abilities.php:202
+msgid "Every Code block in the post, after the changes."
+msgstr "Κάθε τμήμα κώδικα στην ανάρτηση, μετά τις αλλαγές."
+
+#: includes/class-abilities.php:215
+msgid "Preview highlighted code"
+msgstr "Προεπισκόπηση του επισημασμένου κώδικα"
+
+#: includes/class-abilities.php:216
+msgid "Returns the HTML that visitors would see inside a Code block for some code and a language. Nothing is saved. Do not put this HTML in a post: save plain code with a language instead."
+msgstr "Επιστρέφει τον κώδικα HTML που θα έβλεπαν οι επισκέπτες μέσα σε ένα μπλοκ κώδικα για κάποιο κομμάτι κώδικα και μια γλώσσα. Δεν αποθηκεύεται τίποτα. Μην τοποθετείτε αυτόν τον κώδικα HTML σε μια ανάρτηση: αποθηκεύστε αντί αυτού απλό κώδικα με την αντίστοιχη γλώσσα."
+
+#: includes/class-abilities.php:225
+msgid "Plain code, not HTML."
+msgstr "Απλός κώδικας, όχι HTML."
+
+#: includes/class-abilities.php:229
+msgid "A language name or alias."
+msgstr "Το όνομα μιας γλώσσας ή ένα ψευδώνυμο."
+
+#: includes/class-abilities.php:241
+msgid "False when the code would be shown plain."
+msgstr "Ψευδές όταν ο κώδικας εμφανίζεται ως απλό κείμενο."
+
+#: includes/class-abilities.php:412
+msgid "Someone else has this post open in the editor, so nothing was saved."
+msgstr "Κάποιος άλλος έχει ανοιχτή αυτή την ανάρτηση στον επεξεργαστή, οπότε δεν αποθηκεύτηκε τίποτα."
+
+#: includes/class-abilities.php:414
+msgid "This post holds content that WordPress would remove or change if you saved it, so nothing was saved. Ask an administrator to make the change."
+msgstr "Αυτή η ανάρτηση περιέχει περιεχόμενο που το WordPress θα αφαιρούσε ή θα τροποποιούσε αν την αποθηκεύατε, οπότε δεν αποθηκεύτηκε τίποτα. Ζητήστε από έναν διαχειριστή να κάνει την αλλαγή."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:582
+#, php-format
+msgid "Block %d does not exist."
+msgstr "Το μπλοκ %d δεν υπάρχει."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:585
+#, php-format
+msgid "Block %d is listed more than once."
+msgstr "Το μπλοκ %d εμφανίζεται περισσότερες από μία φορές."
+
+#. translators: 1: block index, 2: name of an input field
+#: includes/class-abilities.php:588
+#, php-format
+msgid "Block %1$d does not match its %2$s. List the blocks again."
+msgstr "Το μπλοκ %1$d δεν αντιστοιχεί στο %2$s. Εμφάνιση της λίστας μπλοκ ξανά."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:591
+#, php-format
+msgid "Block %d has damaged settings. Open the post in the editor and repair the block first."
+msgstr "Το μπλοκ %d έχει κατεστραμμένες ρυθμίσεις. Ανοίξτε την ανάρτηση στον επεξεργαστή και διορθώστε πρώτα το μπλοκ."
+
+#. translators: 1: block index, 2: language name, 3: list of language names
+#: includes/class-abilities.php:594
+#, php-format
+msgid "Block %1$d: \"%2$s\" is not a language this site offers. Use one of: %3$s."
+msgstr "Μπλοκ %1$d: Η «%2$s» δεν είναι γλώσσα που προσφέρει αυτός ο ιστότοπος. Χρησιμοποιήστε μία από τις εξής: %3$s."
+
+#: includes/class-abilities.php:711
+msgid "There is no such post, or you are not allowed to edit it."
+msgstr "Δεν υπάρχει τέτοια ανάρτηση ή δεν έχετε δικαίωμα να την επεξεργαστείτε."
+
+#: includes/class-abilities.php:722
+msgid "Something else was changing this post at the same time, so nothing was saved. List the blocks again and retry."
+msgstr "Κάποιος άλλος τροποποιούσε αυτήν την ανάρτηση την ίδια στιγμή, οπότε δεν αποθηκεύτηκε τίποτα. Παραθέστε ξανά τα τμήματα και δοκιμάστε ξανά."
+
+#: includes/class-abilities.php:738
+msgid "Position among the post's Code blocks, from 0."
+msgstr "Θέση μεταξύ των μπλοκ κώδικα της ανάρτησης, ξεκινώντας από το 0."
+
+#: includes/class-abilities.php:742
+msgid "Language name, or an empty string for none."
+msgstr "Όνομα γλώσσας ή κενή συμβολοσειρά αν δεν υπάρχει."
+
+#: includes/class-abilities.php:746
+msgid "Whether visitors see the code highlighted."
+msgstr "Αν οι επισκέπτες βλέπουν τον κώδικα επισημασμένο."
+
+#: includes/class-abilities.php:750
+msgid "Whether the code holds formatting, such as bold text or a link. Such blocks are never highlighted."
+msgstr "Εάν ο κώδικας περιέχει μορφοποίηση, όπως έντονο κείμενο ή σύνδεσμο. Τέτοια τμήματα δεν επισημαίνονται ποτέ."
+
+#: includes/class-abilities.php:754
+msgid "The code as plain text."
+msgstr "Ο κώδικας ως απλό κείμενο."
+
+#: includes/class-abilities.php:758
+msgid "Identifies the code, for setting its language."
+msgstr "Προσδιορίζει τον κωδικό για τη ρύθμιση της γλώσσας."
+
+#: includes/class-code-block.php:51
+msgid "Copy code"
+msgstr "Αντιγραφή κώδικα"
+
+#: includes/class-code-block.php:52
+msgctxt "message: the code has been copied to the clipboard"
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+#: includes/class-code-block.php:53
+msgid "Copying failed. Select the code and copy it instead."
+msgstr "Η αντιγραφή απέτυχε. Επιλέξτε τον κώδικα και αντιγράψτε τον με αυτόν τον τρόπο."
+
+#: includes/class-code-block.php:88
+msgid "Syntax highlighting"
+msgstr "Επισήμανση σύνταξης"
+
+#: includes/class-code-block.php:89
+msgctxt "programming language of a code sample"
+msgid "Language"
+msgstr "Γλώσσα"
+
+#: includes/class-code-block.php:90
+msgid "Not set"
+msgstr "Δεν έχει οριστεί"
+
+#. translators: %s: plugin name
+#: views/plugin-description.php:23
+#, php-format
+msgid "%s adds syntax highlighting and a copy button to the Code block that comes with WordPress. The code is coloured on the server, so no highlighter runs in the browser, and pages without code load nothing from the plugin."
+msgstr "Το %s προσθέτει επισήμανση σύνταξης και ένα κουμπί αντιγραφής στο μπλοκ κώδικα που παρέχεται από το WordPress. Ο κώδικας χρωματίζεται στον διακομιστή, οπότε δεν εκτελείται κανένα πρόγραμμα επισήμανσης στον περιηγητή, ενώ οι σελίδες χωρίς κώδικα δεν φορτώνουν τίποτα από το πρόσθετο."
+
+#: views/plugin-description.php:29
+msgid "What it does"
+msgstr "Τι κάνει"
+
+#: views/plugin-description.php:32
+msgid "Adds a language dropdown to the Code block. There is no new block type and no settings page."
+msgstr "Προσθέτει ένα αναπτυσσόμενο μενού γλωσσών στο μπλοκ «Κώδικας». Δεν υπάρχει νέος τύπος μπλοκ ούτε σελίδα ρυθμίσεων."
+
+#: views/plugin-description.php:33
+msgid "Highlights HTTP, INI, JavaScript, JSON, PHP and shell code. Developers can offer more languages."
+msgstr "Επισημαίνει κώδικα HTTP, INI, JavaScript, JSON, PHP και shell. Οι προγραμματιστές μπορούν να προσθέσουν περισσότερες γλώσσες."
+
+#: views/plugin-description.php:34
+msgid "Adds a copy button that works with a mouse, a keyboard and a screen reader."
+msgstr "Προσθέτει ένα κουμπί αντιγραφής που λειτουργεί με ποντίκι, πληκτρολόγιο και πρόγραμμα ανάγνωσης οθόνης."
+
+#: views/plugin-description.php:35
+msgid "Takes its background and text colour from your theme. Every highlight colour can be changed with CSS."
+msgstr "Αντλεί το χρώμα του φόντου και του κειμένου από το θέμα σας. Κάθε χρώμα επισήμανσης μπορεί να τροποποιηθεί με CSS."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Πριν ξεκινήσετε"
+
+#: views/plugin-description.php:46
+msgid "Code stays plain until you choose a language for the block. The copy button appears only on HTTPS pages, because browsers do not allow copying on plain HTTP."
+msgstr "Ο κώδικας παραμένει σε μορφή απλού κειμένου έως ότου επιλέξετε μια γλώσσα για το τμήμα κώδικα. Το κουμπί αντιγραφής εμφανίζεται μόνο σε σελίδες HTTPS, καθώς τα προγράμματα περιήγησης δεν επιτρέπουν την αντιγραφή σε απλό HTTP."
+
+#: views/plugin-description.php:48
+msgid "Read the documentation"
+msgstr "Διαβάστε την τεκμηρίωση"

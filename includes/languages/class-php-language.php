@@ -3,7 +3,7 @@
  * PHP Language Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * The library's PHP, plus the parts it leaves plain.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 class PHP_Language extends PhpLanguage {
 

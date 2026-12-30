@@ -3,7 +3,7 @@
  * PHP Parameters Injection Class
  *
  * @package Lean_Code_Blocks
- * @since 0.2.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Finds function parameters as the library does, but highlights them with our own language.
  *
- * @since 0.2.0
+ * @since 1.0.0
  */
 final readonly class PHP_Parameters_Injection implements Injection {
 

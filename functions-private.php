@@ -3,7 +3,7 @@
  * Namespaced helpers private to the plugin
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Get the languages that are highlighted and offered in the editor.
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @return array<string,string> Labels, keyed by the name used in the language class.
  */
@@ -32,7 +32,7 @@ function get_languages(): array {
 	/**
 	 * Filters the languages that are highlighted and offered in the editor.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param array<string,string> $languages Labels, keyed by the name used in the language class.
 	 */
@@ -55,7 +55,7 @@ function get_languages(): array {
 /**
  * Get the main name of a language from a name or alias.
  *
- * @since 0.2.0
+ * @since 1.0.0
  *
  * @param string $language Language name or alias, in any case.
  * @return string
@@ -69,7 +69,7 @@ function resolve_language( string $language ): string {
 /**
  * Decode the HTML inside a <code> tag to plain code, with <br> as a line break.
  *
- * @since 0.2.0
+ * @since 1.0.0
  *
  * @param string $code_html HTML inside the <code> tag.
  * @return ?string Plain code, or null when the HTML holds formatting that plain code would lose.
@@ -88,7 +88,7 @@ function decode_code_html( string $code_html ): ?string {
 /**
  * Get the text of the HTML inside a <code> tag, dropping any formatting, with <br> as a line break.
  *
- * @since 0.2.0
+ * @since 1.0.0
  *
  * @param string $code_html HTML inside the <code> tag.
  * @return string
@@ -114,7 +114,7 @@ function get_code_text( string $code_html ): string {
 /**
  * Log a failure to the PHP error log unconditionally.
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param string $message The message to log.
  */

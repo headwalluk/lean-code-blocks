@@ -3,7 +3,7 @@
  * Regex Pattern Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * A pattern given as a regular expression, which names the token "match".
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 final readonly class Regex_Pattern implements Pattern {
 

@@ -3,7 +3,7 @@
  * Abilities Class
  *
  * @package Lean_Code_Blocks
- * @since 0.2.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -14,14 +14,14 @@ defined( 'ABSPATH' ) || die();
 /**
  * Lets an authorised agent list Code blocks, set their languages and preview highlighting.
  *
- * @since 0.2.0
+ * @since 1.0.0
  */
 class Abilities {
 
 	/**
 	 * Register the ability category.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 */
 	public function register_category(): void {
 		wp_register_ability_category(
@@ -36,7 +36,7 @@ class Abilities {
 	/**
 	 * Register every ability.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 */
 	public function register_abilities(): void {
 		$block_schema = $this->get_block_schema();
@@ -253,7 +253,7 @@ class Abilities {
 	/**
 	 * Allow a user who can edit posts.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return bool
 	 */
@@ -264,7 +264,7 @@ class Abilities {
 	/**
 	 * Allow a user who can edit the post named in the input.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed $input Ability input.
 	 * @return bool
@@ -278,7 +278,7 @@ class Abilities {
 	/**
 	 * Run lean-code-blocks/get-languages.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return array
 	 */
@@ -301,7 +301,7 @@ class Abilities {
 	/**
 	 * Run lean-code-blocks/list-code-blocks.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed $input Validated input.
 	 * @return array|\WP_Error
@@ -334,7 +334,7 @@ class Abilities {
 	/**
 	 * Run lean-code-blocks/set-block-languages.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed $input Validated input.
 	 * @return array|\WP_Error
@@ -367,7 +367,7 @@ class Abilities {
 	/**
 	 * Check the requested changes, then save them or describe the outcome.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int   $post_id    Post ID.
 	 * @param array $changes    Requested changes.
@@ -435,7 +435,7 @@ class Abilities {
 	/**
 	 * Save new content, unless the post has changed since it was read.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param \WP_Post $post        The post as it was read.
 	 * @param string   $new_content New post content.
@@ -467,7 +467,7 @@ class Abilities {
 	/**
 	 * Check whether WordPress's own filters would alter the post when this user saves it.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param \WP_Post $post        The post.
 	 * @param string   $new_content New post content.
@@ -499,7 +499,7 @@ class Abilities {
 	/**
 	 * Get the name of the database lock for a post. Lock names are shared by the whole database server.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int $post_id Post ID.
 	 * @return string
@@ -513,7 +513,7 @@ class Abilities {
 	/**
 	 * Wait for the lock on a post. The database drops it if the request dies.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int $post_id Post ID.
 	 * @return bool False when another request still holds it.
@@ -527,7 +527,7 @@ class Abilities {
 	/**
 	 * Release the lock on a post.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int $post_id Post ID.
 	 */
@@ -540,7 +540,7 @@ class Abilities {
 	/**
 	 * Run lean-code-blocks/highlight-code.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed $input Validated input.
 	 * @return array
@@ -565,7 +565,7 @@ class Abilities {
 	/**
 	 * Find what is wrong with one requested change.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param mixed             $change          The change.
 	 * @param array             $records         The post's current block records.
@@ -584,8 +584,8 @@ class Abilities {
 			/* translators: %d: block index */
 			$problem = sprintf( __( 'Block %d is listed more than once.', 'lean-code-blocks' ), $index );
 		} elseif ( ( $change['code_hash'] ?? '' ) !== $records[ $index ]['code_hash'] ) {
-			/* translators: %d: block index */
-			$problem = sprintf( __( 'Block %d does not match its code_hash. List the blocks again.', 'lean-code-blocks' ), $index );
+			/* translators: 1: block index, 2: name of an input field */
+			$problem = sprintf( __( 'Block %1$d does not match its %2$s. List the blocks again.', 'lean-code-blocks' ), $index, 'code_hash' );
 		} elseif ( in_array( $index, $damaged_indexes, true ) ) {
 			/* translators: %d: block index */
 			$problem = sprintf( __( 'Block %d has damaged settings. Open the post in the editor and repair the block first.', 'lean-code-blocks' ), $index );
@@ -602,7 +602,7 @@ class Abilities {
 	/**
 	 * Find the posts whose content mentions a Code block.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return array<int,int>
 	 */
@@ -630,7 +630,7 @@ class Abilities {
 	/**
 	 * Keep the posts that hold a wanted Code block and that the user can edit.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param array<int,int> $post_ids                 Post IDs.
 	 * @param bool           $is_without_language_only Look only for blocks that have no language.
@@ -660,7 +660,7 @@ class Abilities {
 	/**
 	 * Describe a post and its Code blocks.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int  $post_id                  Post ID.
 	 * @param bool $is_without_language_only Leave out blocks that have a language.
@@ -687,7 +687,7 @@ class Abilities {
 	/**
 	 * Get the ID of another user who has the post open in the editor.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param int $post_id Post ID.
 	 * @return int User ID, or 0.
@@ -703,7 +703,7 @@ class Abilities {
 	/**
 	 * Build the error for a post that doesn't exist or that the user can't edit.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return \WP_Error
 	 */
@@ -714,7 +714,7 @@ class Abilities {
 	/**
 	 * Build the error for a post that is being changed by something else.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return \WP_Error
 	 */
@@ -725,7 +725,7 @@ class Abilities {
 	/**
 	 * Get the output schema of one Code block.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @return array
 	 */
@@ -764,7 +764,7 @@ class Abilities {
 	/**
 	 * Get the metadata of an ability.
 	 *
-	 * @since 0.2.0
+	 * @since 1.0.0
 	 *
 	 * @param bool $is_read_only Whether the ability changes nothing.
 	 * @return array

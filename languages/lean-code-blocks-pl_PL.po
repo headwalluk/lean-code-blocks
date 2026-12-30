@@ -1,0 +1,275 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pl_PL\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-30T13:32:31+00:00\n"
+"POT-Creation-Date: 2026-12-30T13:31:11+00:00\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Project-Id-Version: Lean Code Blocks 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lean-code-blocks\n"
+"X-Domain: lean-code-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: lean-code-blocks.php:3
+msgid "Lean Code Blocks"
+msgstr "Lean Code Blocks"
+
+#. Plugin URI of the plugin
+#: lean-code-blocks.php:4
+msgid "https://headwall-hosting.com/plugins/lean-code-blocks/"
+msgstr "https://headwall-hosting.com/plugins/lean-code-blocks/"
+
+#. Description of the plugin
+#: lean-code-blocks.php:5
+msgid "Syntax highlighting and click-to-copy for the WordPress Code block, with no highlighter running in the browser."
+msgstr "Podświetlanie składni i funkcja „kliknij, aby skopiować” w bloku kodu WordPressa, bez uruchomionego narzędzia do podświetlania w przeglądarce."
+
+#. Author of the plugin
+#: lean-code-blocks.php:9
+msgid "Paul Faulkner"
+msgstr "Paul Faulkner"
+
+#. Author URI of the plugin
+#: lean-code-blocks.php:10
+msgid "https://headwall-hosting.com/a-web-guys-blog/"
+msgstr "https://headwall-hosting.com/a-web-guys-blog/"
+
+#: functions-private.php:28
+msgid "Plain text"
+msgstr "Zwykły tekst"
+
+#: functions-private.php:29
+msgctxt "programming language"
+msgid "Shell"
+msgstr "Shell"
+
+#: includes/class-abilities.php:31
+msgid "Lists Code blocks, sets their languages and previews syntax highlighting."
+msgstr "Wyświetla listy bloków kodu, określa ich języki i pokazuje podgląd podświetlenia składni."
+
+#: includes/class-abilities.php:47
+msgid "Get the code languages"
+msgstr "Pobierz kody w różnych językach"
+
+#: includes/class-abilities.php:48
+msgid "Returns the languages this site can highlight in Code blocks, and other names accepted for them. To write a new Code block with a language, add the class prefix and the language name to the block as a CSS class, such as language-json."
+msgstr "Zwraca listę języków, które ta strona może wyróżniać w blokach kodu, oraz inne akceptowane nazwy tych języków. Aby utworzyć nowy blok kodu z określonym językiem, należy dodać prefiks klasy oraz nazwę języka do bloku jako klasę CSS, na przykład language-json."
+
+#: includes/class-abilities.php:79
+msgid "List Code blocks"
+msgstr "Wyświetl bloki kodu"
+
+#: includes/class-abilities.php:80
+msgid "Lists the Code blocks in one post, or in every post the user can edit, with each block's language, its code and whether it is highlighted. Use it to find blocks with no language before setting one."
+msgstr "Wyświetla listę bloków kodu w jednym wpisie lub we wszystkich wpisach, które użytkownik może edytować, wraz z językiem każdego bloku, jego kodem oraz informacją, czy jest on podświetlony. Można z tej funkcji skorzystać, aby znaleźć bloki bez przypisanej języka przed jego ustawieniem."
+
+#: includes/class-abilities.php:88
+msgid "Only this post or page. Leave it out to list the whole site."
+msgstr "Tylko ten wpis lub ta strona. Aby wyświetlić całą witrynę, należy pominąć tę opcję."
+
+#: includes/class-abilities.php:93
+msgid "Only blocks that have no language."
+msgstr "Tylko bloki, które nie mają języka."
+
+#: includes/class-abilities.php:100
+msgid "The most posts to return."
+msgstr "Najwięcej wpisów do wyświetlenia."
+
+#: includes/class-abilities.php:106
+msgid "How many posts to skip."
+msgstr "Ile postów pominąć."
+
+#: includes/class-abilities.php:117
+msgid "How many posts matched, before limit and offset."
+msgstr "Ile wpisów pasowało przed uwzględnieniem limitu i przesunięcia."
+
+#: includes/class-abilities.php:147
+msgid "Set the languages of Code blocks"
+msgstr "Ustaw języki bloków kodu"
+
+#: includes/class-abilities.php:148
+msgid "Sets or clears the language of one or more Code blocks in a post, and saves the post. Nothing else in the post changes. List the post's Code blocks first: each change needs the block's index and code_hash from that list. If any change is not valid, nothing is saved and every problem is reported."
+msgstr "Ustawia lub usuwa język jednego lub kilku bloków kodu w poście, a następnie zapisuje post. Żadne inne elementy postu nie ulegają zmianie. Najpierw należy sporządzić listę bloków kodu w poście: każda zmiana wymaga podania indeksu bloku oraz wartości code_hash z tej listy. Jeśli jakakolwiek zmiana jest nieprawidłowa, nic nie zostanie zapisane, a wszystkie problemy zostaną zgłoszone."
+
+#: includes/class-abilities.php:166
+msgid "The block's index in the list."
+msgstr "Indeks bloku na liście."
+
+#: includes/class-abilities.php:170
+msgid "The block's code_hash in the list. It shows that the block has not changed since."
+msgstr "Hasz kodu bloku na liście. Wskazuje to, że blok nie uległ od tego czasu zmianie."
+
+#: includes/class-abilities.php:174
+msgid "A language name or alias, or an empty string to clear the language."
+msgstr "Nazwa języka lub alias, albo pusty ciąg znaków w celu wyczyszczenia języka."
+
+#: includes/class-abilities.php:184
+msgid "Check the changes and return the result without saving."
+msgstr "Sprawdź zmiany i zwróć wynik bez zapisywania."
+
+#: includes/class-abilities.php:196
+msgid "False for a dry run, or when every block already had its language."
+msgstr "Nieprawda w przypadku symulacji lub gdy każdy blok miał już przypisany język."
+
+#: includes/class-abilities.php:202
+msgid "Every Code block in the post, after the changes."
+msgstr "Każdy blok kodu w poście po wprowadzeniu zmian."
+
+#: includes/class-abilities.php:215
+msgid "Preview highlighted code"
+msgstr "Podgląd zaznaczonego kodu"
+
+#: includes/class-abilities.php:216
+msgid "Returns the HTML that visitors would see inside a Code block for some code and a language. Nothing is saved. Do not put this HTML in a post: save plain code with a language instead."
+msgstr "Zwraca kod HTML, który użytkownicy widzieliby w bloku kodu dla danego kodu i języka. Nic nie jest zapisywane. Nie umieszczaj tego kodu HTML w poście: zamiast tego zapisz zwykły kod wraz z informacją o języku."
+
+#: includes/class-abilities.php:225
+msgid "Plain code, not HTML."
+msgstr "Zwykły kod, a nie HTML."
+
+#: includes/class-abilities.php:229
+msgid "A language name or alias."
+msgstr "Nazwa języka lub alias."
+
+#: includes/class-abilities.php:241
+msgid "False when the code would be shown plain."
+msgstr "Fałsz, gdy kod byłby wyświetlany w postaci zwykłego tekstu."
+
+#: includes/class-abilities.php:412
+msgid "Someone else has this post open in the editor, so nothing was saved."
+msgstr "Ktoś inny ma ten wpis otwarty w edytorze, więc nic nie zostało zapisane."
+
+#: includes/class-abilities.php:414
+msgid "This post holds content that WordPress would remove or change if you saved it, so nothing was saved. Ask an administrator to make the change."
+msgstr "Ten wpis zawiera treści, które WordPress usunąłby lub zmienił po zapisaniu, dlatego nie został zapisany. Poproś administratora o wprowadzenie zmian."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:582
+#, php-format
+msgid "Block %d does not exist."
+msgstr "Blok %d nie istnieje."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:585
+#, php-format
+msgid "Block %d is listed more than once."
+msgstr "Blok %d występuje więcej niż raz."
+
+#. translators: 1: block index, 2: name of an input field
+#: includes/class-abilities.php:588
+#, php-format
+msgid "Block %1$d does not match its %2$s. List the blocks again."
+msgstr "Blok %1$d nie pasuje do swojego %2$s. Wyświetl ponownie listę bloków."
+
+#. translators: %d: block index
+#: includes/class-abilities.php:591
+#, php-format
+msgid "Block %d has damaged settings. Open the post in the editor and repair the block first."
+msgstr "Blok %d ma uszkodzone ustawienia. Otwórz wpis w edytorze i najpierw napraw ten blok."
+
+#. translators: 1: block index, 2: language name, 3: list of language names
+#: includes/class-abilities.php:594
+#, php-format
+msgid "Block %1$d: \"%2$s\" is not a language this site offers. Use one of: %3$s."
+msgstr "Blok %1$d: „%2$s” nie jest językiem obsługiwanym przez tę stronę. Wybierz jeden z następujących języków: %3$s."
+
+#: includes/class-abilities.php:711
+msgid "There is no such post, or you are not allowed to edit it."
+msgstr "Nie ma takiego wpisu albo nie masz uprawnień do jego edycji."
+
+#: includes/class-abilities.php:722
+msgid "Something else was changing this post at the same time, so nothing was saved. List the blocks again and retry."
+msgstr "W tym samym czasie ktoś inny wprowadzał zmiany w tym wpisie, więc nic nie zostało zapisane. Wymień ponownie bloki i spróbuj jeszcze raz."
+
+#: includes/class-abilities.php:738
+msgid "Position among the post's Code blocks, from 0."
+msgstr "Pozycja wśród bloków kodu w poście, począwszy od 0."
+
+#: includes/class-abilities.php:742
+msgid "Language name, or an empty string for none."
+msgstr "Nazwa języka lub pusty ciąg znaków, jeśli nie ma żadnego."
+
+#: includes/class-abilities.php:746
+msgid "Whether visitors see the code highlighted."
+msgstr "Czy odwiedzający widzą zaznaczony kod."
+
+#: includes/class-abilities.php:750
+msgid "Whether the code holds formatting, such as bold text or a link. Such blocks are never highlighted."
+msgstr "Czy kod zawiera elementy formatowania, takie jak pogrubiony tekst lub link. Takie bloki nigdy nie są podświetlane."
+
+#: includes/class-abilities.php:754
+msgid "The code as plain text."
+msgstr "Kod w postaci zwykłego tekstu."
+
+#: includes/class-abilities.php:758
+msgid "Identifies the code, for setting its language."
+msgstr "Określa kod służący do ustawienia języka."
+
+#: includes/class-code-block.php:51
+msgid "Copy code"
+msgstr "Skopiuj kod"
+
+#: includes/class-code-block.php:52
+msgctxt "message: the code has been copied to the clipboard"
+msgid "Copied"
+msgstr "Skopiowano"
+
+#: includes/class-code-block.php:53
+msgid "Copying failed. Select the code and copy it instead."
+msgstr "Kopiowanie nie powiodło się. Zaznacz kod i skopiuj go ręcznie."
+
+#: includes/class-code-block.php:88
+msgid "Syntax highlighting"
+msgstr "Podświetlanie składni"
+
+#: includes/class-code-block.php:89
+msgctxt "programming language of a code sample"
+msgid "Language"
+msgstr "Język"
+
+#: includes/class-code-block.php:90
+msgid "Not set"
+msgstr "Nie ustalono"
+
+#. translators: %s: plugin name
+#: views/plugin-description.php:23
+#, php-format
+msgid "%s adds syntax highlighting and a copy button to the Code block that comes with WordPress. The code is coloured on the server, so no highlighter runs in the browser, and pages without code load nothing from the plugin."
+msgstr "Wtyczka %s dodaje podświetlanie składni oraz przycisk kopiowania do bloku kodu dostępnego w WordPressie. Kod jest podświetlany na serwerze, więc w przeglądarce nie działa żadna funkcja podświetlania, a strony bez kodu nie ładują żadnych elementów z tej wtyczki."
+
+#: views/plugin-description.php:29
+msgid "What it does"
+msgstr "Jak to działa"
+
+#: views/plugin-description.php:32
+msgid "Adds a language dropdown to the Code block. There is no new block type and no settings page."
+msgstr "Dodaje rozwijane menu języków do bloku „Kod”. Nie ma nowego typu bloku ani strony ustawień."
+
+#: views/plugin-description.php:33
+msgid "Highlights HTTP, INI, JavaScript, JSON, PHP and shell code. Developers can offer more languages."
+msgstr "Podświetla kod w formatach HTTP, INI, JavaScript, JSON, PHP oraz w powłoce systemowej. Programiści mogą dodać obsługę kolejnych języków."
+
+#: views/plugin-description.php:34
+msgid "Adds a copy button that works with a mouse, a keyboard and a screen reader."
+msgstr "Dodaje przycisk kopiowania, który działa przy użyciu myszy, klawiatury i czytnika ekranu."
+
+#: views/plugin-description.php:35
+msgid "Takes its background and text colour from your theme. Every highlight colour can be changed with CSS."
+msgstr "Kolor tła i tekstu jest pobierany z motywu. Każdy kolor podświetlenia można zmienić za pomocą CSS."
+
+#: views/plugin-description.php:44
+msgid "Before you start"
+msgstr "Zanim zaczniesz"
+
+#: views/plugin-description.php:46
+msgid "Code stays plain until you choose a language for the block. The copy button appears only on HTTPS pages, because browsers do not allow copying on plain HTTP."
+msgstr "Kod pozostaje w postaci zwykłej, dopóki nie wybierzesz języka dla danego bloku. Przycisk kopiowania pojawia się tylko na stronach HTTPS, ponieważ przeglądarki nie zezwalają na kopiowanie w przypadku zwykłego protokołu HTTP."
+
+#: views/plugin-description.php:48
+msgid "Read the documentation"
+msgstr "Zapoznaj się z dokumentacją"

@@ -3,7 +3,7 @@
  * PHP Parameters Language Class
  *
  * @package Lean_Code_Blocks
- * @since 0.2.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks\Languages;
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * The parameters of a PHP function: everything in PHP, plus the type before each variable.
  *
- * @since 0.2.0
+ * @since 1.0.0
  */
 final class PHP_Parameters_Language extends PHP_Language {
 

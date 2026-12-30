@@ -3,7 +3,7 @@
  * Syntax Highlighter Class
  *
  * @package Lean_Code_Blocks
- * @since 0.1.0
+ * @since 1.0.0
  */
 
 namespace Lean_Code_Blocks;
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || die();
 /**
  * Highlights code with the bundled library, and checks that the text is unchanged.
  *
- * @since 0.1.0
+ * @since 1.0.0
  */
 class Syntax_Highlighter {
 
@@ -28,7 +28,7 @@ class Syntax_Highlighter {
 	/**
 	 * The bundled library; created on first use by get_library().
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @var ?Highlighter
 	 */
 	private ?Highlighter $library = null;
@@ -36,7 +36,7 @@ class Syntax_Highlighter {
 	/**
 	 * Highlight code.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $code     Plain code, not HTML.
 	 * @param string $language Language name.
@@ -63,7 +63,7 @@ class Syntax_Highlighter {
 	/**
 	 * Run the library, treating a JSON body after HTTP headers as JSON.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $code     Plain code.
 	 * @param string $language Language name.
@@ -84,7 +84,7 @@ class Syntax_Highlighter {
 	/**
 	 * Check that HTML shows exactly the original code and holds only the plugin's own spans.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $html Highlighted HTML.
 	 * @param string $code Plain code.
@@ -101,7 +101,7 @@ class Syntax_Highlighter {
 	/**
 	 * Get the bundled library, loading it on first use.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 * @return Highlighter
 	 */
 	private function get_library(): Highlighter {
@@ -131,7 +131,7 @@ class Syntax_Highlighter {
 	/**
 	 * Load a class of the bundled library.
 	 *
-	 * @since 0.1.0
+	 * @since 1.0.0
 	 *
 	 * @param string $class_name Fully-qualified class name.
 	 */
