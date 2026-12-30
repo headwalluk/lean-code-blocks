@@ -13,6 +13,17 @@
 	display: block;
 	margin-inline-end: var(--lean-code-blocks-button-size, 2rem);
 	overflow-x: auto;
+	white-space: var(--lean-code-blocks-white-space, pre);
+	/* Stops a long line widening the grid or flex column around the block. */
+	contain: inline-size;
+	contain-intrinsic-inline-size: min(20rem, 60vw);
+}
+
+/* Paper can't scroll. */
+@media print {
+	.wp-block-code.lean-code-blocks > code {
+		white-space: break-spaces;
+	}
 }
 
 /*

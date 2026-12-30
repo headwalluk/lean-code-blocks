@@ -48,12 +48,13 @@ The class on each token is `lean-code-blocks-{token}`. Prefer the properties to 
 
 ## Layout
 
-No wrapper is added around the block. The `<pre>` is still the outermost element, so existing rules for its size, margin and background keep working. The `<code>` inside it is what scrolls when lines are too long.
-
-WordPress wraps long lines in Code blocks. To scroll instead:
+No wrapper is added around the block. The `<pre>` is still the outermost element, so existing rules for its size, margin and background keep working. 
+Long lines scroll sideways inside the `<code>`, so commands aren't broken across lines. They wrap when printed. To wrap them on screen too, as WordPress does without the plugin:
 
 ```css
-pre.wp-block-code code {
-	white-space: pre;
+:root {
+	--lean-code-blocks-white-space: break-spaces;
 }
 ```
+
+A long line never widens the column around it. If your layout sizes a block to fit its contents, such as a flex container with `align-items: flex-start`, give the block a width.

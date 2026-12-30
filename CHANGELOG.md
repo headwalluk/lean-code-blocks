@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Server-side syntax highlighting for the WordPress Code block: HTTP, INI, JavaScript, JSON, PHP and shell, using tempest/highlight 2.30.0.
 - A language dropdown in the block's sidebar. The language is stored as a `language-…` class on the block.
 - A copy button on every Code block, on HTTPS pages.
+- Long lines scroll sideways instead of wrapping. Set `--lean-code-blocks-white-space` to wrap them.
 - CSS custom properties for the colour, weight and style of each kind of token.
 - Four abilities for AI agents, REST and WP-CLI: get the languages, list Code blocks, set their languages and preview highlighted code.
 - The `lean_code_blocks_languages` filter, to offer more languages.
