@@ -29,15 +29,9 @@ class Code_Block {
 	 * @since 0.1.0
 	 */
 	public function register_assets(): void {
-		wp_enqueue_block_style(
-			CODE_BLOCK_NAME,
-			array(
-				'handle' => HANDLE_STYLE,
-				'src'    => LEAN_CODE_BLOCKS_URL . 'assets/css/code-block.css',
-				'path'   => LEAN_CODE_BLOCKS_PATH . 'assets/css/code-block.css',
-				'ver'    => LEAN_CODE_BLOCKS_VERSION,
-			)
-		);
+		wp_register_style( HANDLE_STYLE, LEAN_CODE_BLOCKS_URL . 'assets/css/code-block.css', array(), LEAN_CODE_BLOCKS_VERSION );
+		// The path lets WordPress print a small stylesheet inline.
+		wp_style_add_data( HANDLE_STYLE, 'path', LEAN_CODE_BLOCKS_PATH . 'assets/css/code-block.css' );
 
 		wp_register_script(
 			HANDLE_COPY_SCRIPT,
@@ -108,21 +102,27 @@ class Code_Block {
 	 */
 	public function render( mixed $block_content ): mixed {
 		$result = $block_content;
-		$parts  = is_string( $block_content ) && ! is_feed() ? $this->split_html( $block_content ) : null;
+		$parts  = is_string( $block_content ) ? $this->split_html( $block_content ) : null;
 
 		if ( ! is_null( $parts ) ) {
 			list( $opening_tags, $code_html, $closing_tags ) = $parts;
 
-			$requested_language = $this->find_language( $opening_tags );
-			$language           = resolve_language( $requested_language );
+			if ( ! is_feed() ) {
+				$requested_language = $this->find_language( $opening_tags );
+				$language           = resolve_language( $requested_language );
 
-			if ( LANGUAGE_TEXT !== $language && array_key_exists( $language, get_languages() ) ) {
-				$code_html = $this->highlight_html( $code_html, $language );
+				if ( LANGUAGE_TEXT !== $language && array_key_exists( $language, get_languages() ) ) {
+					$code_html = $this->highlight_html( $code_html, $language );
+				}
+
+				$opening_tags = $this->add_classes( $opening_tags, $requested_language );
+
+				wp_enqueue_style( HANDLE_STYLE );
+				wp_enqueue_script( HANDLE_COPY_SCRIPT );
 			}
 
-			$result = $this->add_classes( $opening_tags, $requested_language ) . $code_html . $closing_tags;
-
-			wp_enqueue_script( HANDLE_COPY_SCRIPT );
+			// do_shortcode() runs after blocks are rendered, so a bare "[" could start a shortcode.
+			$result = $opening_tags . str_replace( '[', '&#91;', $code_html ) . $closing_tags;
 		}
 
 		return $result;
@@ -199,12 +199,7 @@ class Code_Block {
 		$code   = decode_code_html( $code_html );
 
 		if ( ! is_null( $code ) && '' !== trim( $code ) ) {
-			$highlighted_html = Plugin::instance()->get_highlighter()->highlight( $code, $language );
-
-			if ( ! is_null( $highlighted_html ) ) {
-				// do_shortcode() runs after blocks are rendered, so a bare "[" could start a shortcode.
-				$result = str_replace( '[', '&#91;', $highlighted_html );
-			}
+			$result = Plugin::instance()->get_highlighter()->highlight( $code, $language ) ?? $code_html;
 		}
 
 		return $result;

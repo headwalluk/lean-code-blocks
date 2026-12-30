@@ -16,8 +16,8 @@ Tracked in HISP Projects: project 60. Planning, decisions and test notes are the
 
 1. `Code_Block::render()` filters `render_block_core/code` and reads the language from the `language-…` class
 2. `Syntax_Highlighter::highlight()` runs the library, then checks the text is unchanged and the only tags are our own spans. If not, it logs and the block stays plain. **Never remove that check**
-3. `[` is written as `&#91;`, because `do_shortcode()` runs after blocks are rendered
-4. The copy script is enqueued from the render filter; the stylesheet uses `wp_enqueue_block_style()`. Pages without code must load neither
+3. Every `[` in the code is written as `&#91;`, highlighted or not, because `do_shortcode()` runs after blocks are rendered
+4. The copy script and the stylesheet are enqueued from the render filter. Pages without code must load neither, so don't use `wp_enqueue_block_style()`: it loads on every page when on-demand block assets are off
 
 ## Key files
 
