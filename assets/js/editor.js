@@ -17,10 +17,17 @@
 	}
 
 	/**
+	 * Check whether a class name holds a language, in any case, as the server does.
+	 */
+	function isLanguageClass( name ) {
+		return name.toLowerCase().startsWith( settings.classPrefix );
+	}
+
+	/**
 	 * Get the language stored in the block's classes, resolving aliases.
 	 */
 	function getLanguage( className ) {
-		const languageClass = getClassNames( className ).find( ( name ) => name.startsWith( settings.classPrefix ) );
+		const languageClass = getClassNames( className ).find( isLanguageClass );
 		const language = languageClass ? languageClass.slice( settings.classPrefix.length ).toLowerCase() : '';
 
 		return settings.aliases[ language ] || language;
@@ -30,7 +37,7 @@
 	 * Replace the language class, keeping every other class.
 	 */
 	function setLanguage( className, language ) {
-		const classNames = getClassNames( className ).filter( ( name ) => ! name.startsWith( settings.classPrefix ) );
+		const classNames = getClassNames( className ).filter( ( name ) => ! isLanguageClass( name ) );
 		if ( language ) {
 			classNames.push( settings.classPrefix + language );
 		}
